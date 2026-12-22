@@ -1,0 +1,463 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Rajan Agarwal */
+/* Export screen (S11) — transcribed from design/ims-desk/mockups/05-export.html,
+   scoped under .export-screen; tokens come from globals.css. */
+.export-screen .cols {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.export-screen .panel {
+  border: 1px solid var(--border-strong);
+  background: var(--paper-0);
+  margin-bottom: 24px;
+}
+.export-screen .panel-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+.export-screen .panel-head .cnt {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-tertiary);
+}
+.export-screen .panel-body {
+  padding: 16px;
+}
+
+.export-screen .totalrow {
+  display: flex;
+  gap: 32px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-surface);
+}
+.export-screen .totalrow .t {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.export-screen .totalrow .k {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+.export-screen .totalrow .v {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.export-screen .totalrow .t.acc .v {
+  color: var(--green-700);
+}
+.export-screen .totalrow .t.rej .v {
+  color: var(--red-700);
+}
+.export-screen .totalrow .t.pnd .v {
+  color: var(--amber-700);
+}
+.export-screen .totalrow .t.all {
+  margin-left: auto;
+  text-align: right;
+}
+
+.export-screen table.counts {
+  width: 100%;
+  border-collapse: collapse;
+}
+.export-screen table.counts th,
+.export-screen table.counts td {
+  padding: 8px 16px;
+  text-align: right;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-default);
+}
+.export-screen table.counts th:first-child,
+.export-screen table.counts td:first-child {
+  text-align: left;
+}
+.export-screen table.counts thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-strong);
+}
+.export-screen table.counts td {
+  font-variant-numeric: tabular-nums;
+}
+.export-screen table.counts td.z {
+  color: var(--text-tertiary);
+}
+.export-screen table.counts tfoot td {
+  font-weight: 600;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 0;
+  background: var(--bg-surface);
+}
+.export-screen table.counts .gate {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  display: block;
+  font-weight: 400;
+}
+.export-screen .deemed-note {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--grey-600);
+  background: var(--grey-100);
+  border-top: 1px solid var(--border-strong);
+}
+.export-screen .deemed-note b {
+  color: var(--ink-900);
+}
+
+.export-screen .dl {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.export-screen .filemeta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.export-screen .filemeta .fname {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--text-primary);
+  display: block;
+}
+.export-screen .hashline {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--text-secondary);
+  word-break: break-all;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  padding: 8px 12px;
+  margin: 12px 0 0;
+}
+.export-screen .hashline .k {
+  font-family: "IBM Plex Sans", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  margin-right: 8px;
+}
+.export-screen .synthetic {
+  font-size: 12px;
+  color: var(--amber-700);
+  background: var(--amber-050);
+  border-left: 2px solid var(--amber-700);
+  padding: 8px 12px;
+  margin: 12px 0 0;
+}
+.export-screen .synthetic b {
+  font-weight: 600;
+}
+
+.export-screen table.hist {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.export-screen table.hist th,
+.export-screen table.hist td {
+  padding: 8px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-default);
+  vertical-align: top;
+}
+.export-screen table.hist thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-strong);
+}
+.export-screen table.hist td.h {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--text-secondary);
+}
+.export-screen table.hist .who {
+  color: var(--text-tertiary);
+}
+.export-screen .unchanged {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+.export-screen .newer {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--green-050);
+  color: var(--green-700);
+  border: 1px solid var(--green-700);
+}
+.export-screen .hist-empty {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+.export-screen ol.checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.export-screen ol.checklist li {
+  counter-increment: step;
+  position: relative;
+  padding: 12px 16px 12px 48px;
+  border-bottom: 1px solid var(--border-default);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.export-screen ol.checklist li:last-child {
+  border-bottom: 0;
+}
+.export-screen ol.checklist li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+.export-screen ol.checklist li b {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.export-screen ol.checklist li.key {
+  background: var(--blue-050);
+}
+.export-screen ol.checklist li.key::before {
+  color: var(--blue-700);
+}
+.export-screen ol.checklist li .why {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.export-screen ol.checklist a {
+  color: var(--info);
+}
+
+.export-screen table.tieout {
+  width: 100%;
+  border-collapse: collapse;
+}
+.export-screen table.tieout td {
+  padding: 8px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-default);
+}
+.export-screen table.tieout td.amt {
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.export-screen table.tieout td:first-child {
+  position: relative;
+}
+.export-screen table.tieout .ref {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  position: absolute;
+  left: 16px;
+  top: 8px;
+}
+.export-screen table.tieout tr.grp td {
+  background: var(--bg-inset);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-top: 1px solid var(--border-strong);
+}
+.export-screen table.tieout tr.head td {
+  font-weight: 600;
+}
+.export-screen table.tieout tr.head td.amt {
+  font-size: 14px;
+}
+.export-screen table.tieout tr.head.nil td,
+.export-screen table.tieout tr.head.nil td.amt {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+.export-screen table.tieout .src {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+.export-screen table.tieout tr.head td:first-child,
+.export-screen table.tieout tr.subtotal td:first-child,
+.export-screen table.tieout tr.net td:first-child {
+  padding-left: 80px;
+}
+.export-screen table.tieout tr.subtotal td {
+  background: var(--bg-surface);
+  font-weight: 600;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+.export-screen table.tieout tr.subtotal td.amt {
+  font-size: 16px;
+}
+.export-screen table.tieout tr.deriv td,
+.export-screen table.tieout tr.sub td {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding-top: 4px;
+  padding-bottom: 4px;
+  background: var(--bg-surface);
+  border-bottom: 0;
+}
+.export-screen table.tieout tr.deriv td:first-child {
+  padding-left: 32px;
+  box-shadow: inset 2px 0 0 var(--rule-2);
+  font-weight: 500;
+}
+.export-screen table.tieout tr.sub td:first-child {
+  padding-left: 48px;
+  box-shadow: inset 2px 0 0 var(--rule-2);
+  font-weight: 400;
+}
+.export-screen table.tieout tr.sub.last td {
+  padding-bottom: 8px;
+}
+.export-screen table.tieout tr.deriv td.amt,
+.export-screen table.tieout tr.sub td.amt {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.export-screen .entryfield {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: "IBM Plex Mono", monospace;
+}
+.export-screen .ca-input {
+  width: 96px;
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--paper-0);
+  border: 1px solid var(--field-border);
+  border-radius: 2px;
+  padding: 2px 4px;
+}
+.export-screen .ca-input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.export-screen .ca-tag {
+  display: block;
+  margin-top: 4px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--amber-700);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.export-screen table.tieout tr.net td {
+  background: var(--green-050);
+  font-weight: 600;
+  color: var(--green-800);
+  border-top: 1px solid var(--green-700);
+  border-bottom: 1px solid var(--green-700);
+  padding-top: 12px;
+  padding-bottom: 12px;
+  vertical-align: middle;
+}
+.export-screen table.tieout tr.net td.amt {
+  font-size: 25px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.export-screen table.tieout tr.net .ref {
+  top: 12px;
+  color: var(--green-800);
+}
+.export-screen table.tieout tr.net .src {
+  color: var(--green-800);
+  opacity: 0.8;
+}
+.export-screen .tieout-note {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  border-top: 1px solid var(--border-default);
+  margin: 0;
+}
+.export-screen .neg {
+  color: var(--text-secondary);
+}
+
+.export-screen .stateblock {
+  border: 1px solid var(--border-strong);
+  padding: 24px 16px;
+  text-align: center;
+  background: var(--paper-0);
+  margin-bottom: 24px;
+}
+.export-screen .stateblock h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.export-screen .stateblock p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+}
+.export-screen .stateblock a {
+  color: var(--info);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

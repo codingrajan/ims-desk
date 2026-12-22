@@ -1,0 +1,229 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Rajan Agarwal */
+/*
+ * Account surfaces (S12): sign-up, sign-in, members, billing gate. No mockup
+ * draws these; they are built from the 03-design-system tokens in
+ * globals.css only — ledger rules, 0 radius on containers, 2px on controls,
+ * --field-border on text entry (D-028), no new colours.
+ */
+
+.acct-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 64px 16px;
+}
+.acct-panel {
+  width: 100%;
+  max-width: 440px;
+}
+.acct-brand {
+  font-size: 14px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 24px;
+}
+.acct-brand span {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.mode-label {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--info);
+  background: var(--blue-050);
+  border: 1px solid var(--blue-700);
+  border-radius: 2px;
+  padding: 2px 8px;
+  margin-bottom: 16px;
+}
+.nav .mode-label {
+  margin: 16px 16px 0;
+}
+.nav-foot {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-top: 16px;
+  padding: 16px 16px 0;
+  border-top: 1px solid var(--border-default);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.nav-foot .btn-ghost {
+  margin-left: -8px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.form-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.method-tabs {
+  margin-bottom: 16px;
+}
+.field {
+  display: grid;
+  gap: 4px;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.field .hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.field input,
+.field select,
+.roster select {
+  min-height: 36px;
+  padding: 6px 8px;
+  background: var(--paper-0);
+  border: 1px solid var(--field-border);
+  border-radius: 2px;
+}
+.field input:focus-visible,
+.roster select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.field input[readonly] {
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+}
+.form-error {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.acct-alt {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  border-top: 1px solid var(--border-default);
+  padding-top: 16px;
+}
+.acct-alt a {
+  color: var(--info);
+  text-underline-offset: 2px;
+}
+
+.profile-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  border-top: 1px solid var(--border-strong);
+}
+.profile-list li {
+  border-bottom: 1px solid var(--border-default);
+}
+.profile-list button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 8px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+.profile-list button:hover {
+  background: var(--bg-inset);
+}
+.profile-list .who {
+  font-weight: 500;
+}
+.profile-list .meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.roster {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+}
+.roster th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  padding: 8px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.roster td {
+  padding: 8px;
+  height: 36px;
+  border-bottom: 1px solid var(--border-default);
+  vertical-align: middle;
+}
+.roster td.actions {
+  text-align: right;
+}
+.btn-ghost {
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+}
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+}
+.btn-ghost.danger {
+  color: var(--danger);
+}
+
+.subhead {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.subhead-gap {
+  margin-top: 32px;
+}
+.invite-link .hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.invite-link label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.invite-link input {
+  min-height: 36px;
+  padding: 6px 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--field-border);
+  border-radius: 2px;
+}
+.invite-link {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+.invite-link input {
+  width: 100%;
+}
+
+.gate-refused {
+  max-width: 560px;
+}

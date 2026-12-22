@@ -1,0 +1,1163 @@
+<!-- IMS Desk — S4 Worklist mockup (round 2) -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright 2026 Rajan Agarwal -->
+<!-- Fixture: Shakti Polymers Pvt Ltd · Aug 2026 period · viewed 11 Sep 2026 -->
+<!-- Control totals: 311 register rows / 305 imported / 25 excluded by rule / 280 matchable
+     Excluded from MATCHING (D-028): reverse charge 14 · imports IMPG/IMPGSEZ 5 · ISD credits 6 = 25
+     Exempt / nil-rated 18 rows are matched like any row and are only excluded from CHASING.
+     280 = 232 matched + 7 mismatched-with-an-Aug-books-side + 41 supplier-not-filed
+     Buckets: matched 232 · mismatched 12 · supplier not filed 41 (9 suppliers)
+     IMS documents this period: 243 (232 matched + 11 flagged); row 12 is a carried Jul document
+     Footer: 234 actioned + 9 open = 243. Every fixture GSTIN carries a valid check digit except
+     the deliberately corrupt IMS value on row 4. -->
+<meta charset="utf-8">
+<title>IMS Desk — Worklist · Shakti Polymers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* primitives */
+    --paper-0:#FCFCFA; --paper-1:#F6F6F2; --paper-2:#EFEFE9;
+    --ink-900:#1A1C1E; --ink-700:#43474B; --ink-500:#666B70;
+    --rule-1:#DDDDD4; --rule-2:#8F8F82;
+    --field-border:#8A8A7E;                        /* D-028: 3.40:1 on paper-0 — text-entry controls only */
+    --green-700:#1E6B4F; --green-800:#175540; --green-050:#E9F2EE;
+    --amber-700:#7A5400; --amber-050:#F7EFDC;      /* D-026: re-derived, 5.93:1 on amber-050 */
+    --red-700:#A62B22; --red-050:#F7E7E5;
+    --blue-700:#2B5B8A; --blue-050:#E8EFF5;
+    --grey-600:#5F6368; --grey-100:#ECECEC;
+    /* semantics */
+    --bg-page:var(--paper-0); --bg-surface:var(--paper-1); --bg-inset:var(--paper-2);
+    --text-primary:var(--ink-900); --text-secondary:var(--ink-700); --text-tertiary:var(--ink-500);
+    --border-default:var(--rule-1); --border-strong:var(--rule-2);
+    --accent:var(--green-700); --accent-hover:var(--green-800); --on-accent:#FFFFFF;
+    --focus-ring:var(--blue-700);
+    --warning:var(--amber-700); --danger:var(--red-700); --info:var(--blue-700);
+    --state-open:var(--ink-500); --state-approved:var(--green-700); --state-rejected:var(--red-700);
+    --state-returned:var(--amber-700); --state-deemed:var(--grey-600);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg-page);}
+  body{
+    font-family:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    color:var(--text-primary); font-size:13px; line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  .mono{font-family:'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums;}
+  a{color:inherit;}
+  button{font-family:inherit; font-size:inherit; cursor:pointer; color:inherit;}
+
+  /* D-026: visible focus ring on every interactive element */
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  textarea:focus-visible, [tabindex]:focus-visible, [role="checkbox"]:focus-visible{
+    outline:2px solid var(--focus-ring); outline-offset:2px;
+  }
+
+  /* ---------- App shell — rhythm 16 / 24 / 32 ---------- */
+  .shell{display:grid; grid-template-columns:192px 1fr; width:1440px; max-width:100%; margin:0 auto; min-height:100vh;}
+  .nav{border-right:1px solid var(--border-default); background:var(--bg-surface); padding:16px 0;}
+  .nav .brand{font-size:14px; font-weight:600; padding:0 16px 16px; border-bottom:1px solid var(--border-default); margin-bottom:16px;}
+  .nav .brand span{display:block; font-weight:400; font-size:12px; color:var(--text-tertiary); margin-top:2px;}
+  .nav ul{list-style:none; margin:0; padding:0;}
+  .nav li a{display:block; padding:8px 16px; font-size:13px; color:var(--text-secondary); text-decoration:none; border-left:2px solid transparent;}
+  .nav li a.active{color:var(--text-primary); font-weight:500; border-left-color:var(--accent); background:var(--bg-inset);}
+  .nav li a:hover{background:var(--bg-inset);}
+
+  .main{position:relative; min-width:0;}
+  header.topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:16px 24px; border-bottom:1px solid var(--border-strong);
+  }
+  .clientline{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .switcher{
+    display:inline-flex; align-items:baseline; gap:8px;
+    background:transparent; border:1px solid transparent; border-radius:2px;
+    padding:4px 8px; margin-left:-8px;
+  }
+  .switcher:hover{background:var(--bg-inset); border-color:var(--border-default);}
+  .switcher .nm{font-size:16px; font-weight:600;}
+  .switcher .caret{font-size:12px; color:var(--text-tertiary);}
+  .clientline .gstin{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-tertiary);}
+  .period-switch{
+    display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--text-secondary);
+    background:var(--paper-0); border:1px solid var(--field-border); border-radius:2px; padding:4px 8px;
+  }
+  .period-switch b{font-weight:500; color:var(--text-primary);}
+  .backlink{font-size:12px; color:var(--info); text-decoration:underline; text-underline-offset:2px;}
+
+  /* ---------- ClockBanner — caution stage, two-date truth ---------- */
+  .clock-banner{
+    display:flex; align-items:center; gap:12px;
+    padding:8px 12px; border:1px solid var(--amber-700);
+    background:var(--amber-050); color:var(--amber-700);
+    font-size:12px; font-weight:500;
+  }
+  .clock-banner .days{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:20px; line-height:1;}
+  .clock-banner .dates{display:flex; flex-direction:column; gap:2px; line-height:1.35;}
+  .clock-banner .dates b{font-weight:600;}
+
+  /* ---------- Step rail — "you are here" ---------- */
+  .steps{display:flex; padding:0 24px; border-bottom:1px solid var(--border-default); background:var(--bg-surface);}
+  .step{
+    padding:8px 0; margin-right:24px; font-size:12px; color:var(--text-tertiary);
+    border-bottom:2px solid transparent; text-decoration:none; display:inline-flex; gap:4px;
+  }
+  .step b{font-family:'IBM Plex Mono',monospace; font-weight:500; color:inherit;}
+  .step.active{color:var(--text-primary); font-weight:500; border-bottom-color:var(--accent);}
+
+  /* ---------- BucketTabs ---------- */
+  .tabs{display:flex; align-items:center; padding:0 24px; border-bottom:1px solid var(--border-strong); background:var(--bg-page);}
+  .tab{
+    padding:12px 16px; font-size:13px; color:var(--text-tertiary);
+    border:0; border-bottom:2px solid transparent; margin-bottom:-1px;
+    display:flex; gap:4px; background:transparent;
+  }
+  .tab b{font-weight:600; color:inherit; font-family:'IBM Plex Mono',monospace;}
+  .tab.active{color:var(--text-primary); border-bottom-color:var(--accent); font-weight:500;}
+  .tab.active b{color:var(--text-primary);}
+  .tab:first-child{margin-left:-16px;}
+
+  /* ---------- Filter bar + excluded-by-rule line ---------- */
+  .filterbar{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding:12px 24px; border-bottom:1px solid var(--border-default); background:var(--bg-surface);
+  }
+  .filterbar .label{font-size:12px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.04em; font-weight:500;}
+  .chip-filter{
+    display:inline-flex; align-items:center; gap:4px;
+    padding:4px 12px; border-radius:2px; border:1px solid var(--border-strong);   /* §2: 999px is state chips only */
+    background:var(--paper-0); color:var(--text-secondary); font-size:12px; font-weight:500;
+  }
+  .chip-filter b{font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--text-primary);}
+  .chip-filter:hover{background:var(--bg-inset);}
+  .chip-filter[aria-pressed="true"]{
+    border-color:var(--amber-700); background:var(--amber-050); color:var(--amber-700);
+  }
+  .chip-filter[aria-pressed="true"] b{color:var(--amber-700);}
+
+  .rulebar{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding:8px 24px; border-bottom:1px solid var(--border-default);
+    background:var(--bg-page); font-size:12px; color:var(--text-secondary);
+  }
+  .rulebar .k{color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.04em; font-weight:500;}
+  .rulebar .drill{color:var(--info); text-decoration:underline; text-underline-offset:2px; background:none; border:0; padding:0;}
+  .rulebar .sep{color:var(--ink-500);}
+
+  /* ---------- DataGrid — two-sided.
+     Sixteen numeric columns plus identity cannot honestly fit 1366 at 13px body,
+     so the identity block (select · supplier · doc type) is frozen left and the
+     horizontal scroll is confined to .grid-scroll — the page body never scrolls. ---------- */
+  .grid-scroll{overflow-x:auto; padding-bottom:64px;}
+  table.grid{border-collapse:separate; border-spacing:0; table-layout:fixed; width:1295px;}
+  table.grid th, table.grid td{padding:0 4px;}
+  table.grid th:first-child, table.grid td:first-child{padding-left:16px;}
+  table.grid th:last-child, table.grid td:last-child{padding-right:16px;}
+
+  /* frozen identity block */
+  th.froz, td.froz{position:sticky; z-index:1; background:var(--paper-0);}
+  th.froz{z-index:4;}
+  .froz-1{left:0;} .froz-2{left:40px;} .froz-3{left:204px;}
+  .froz-3{border-right:1px solid var(--border-strong);}
+
+  thead th{
+    position:sticky; background:var(--bg-page); z-index:2;
+    text-align:left; font-size:12px; font-weight:500;
+    color:var(--text-tertiary); white-space:nowrap;
+  }
+  thead tr.grouprow th{
+    top:0; height:28px; text-transform:uppercase; letter-spacing:0.06em;
+    border-bottom:1px solid var(--border-default);
+  }
+  thead tr.grouprow th.g-books{color:var(--text-primary); border-left:1px solid var(--border-strong);}
+  thead tr.grouprow th.g-ims{color:var(--text-primary); border-left:1px solid var(--border-strong);}
+  thead tr.grouprow th.g-delta{color:var(--text-primary); text-align:center; border-left:1px solid var(--border-strong);}
+  thead tr.colrow th{
+    top:28px; height:28px; text-transform:uppercase; letter-spacing:0.04em;
+    border-bottom:1px solid var(--border-strong);
+  }
+  thead tr.colrow th.num{text-align:right;}
+  thead tr.colrow th.blockstart{border-left:1px solid var(--border-strong);}
+
+  tbody.rec td{
+    height:36px; font-size:13px; vertical-align:middle; white-space:nowrap;
+    border-bottom:0;
+  }
+  tbody.rec td.blockstart{border-left:1px solid var(--border-strong);} /* books|IMS boundary is load-bearing — SC 1.4.11 (D-036) */
+  tbody.rec tr.trace td{
+    height:auto; padding-top:0; padding-bottom:8px; white-space:normal;
+    border-bottom:1px solid var(--border-default);
+  }
+  tbody.rec:hover tr.vals td{background:var(--bg-surface);}
+  tbody.rec.selected tr.vals td{background:var(--green-050);}
+  td.num{text-align:right; font-variant-numeric:tabular-nums;}
+  td.dim{color:var(--text-tertiary);}
+  tbody.rec td.code{font-family:'IBM Plex Mono',monospace; font-size:12px;}
+  tbody.rec td.dt{font-size:12px; font-variant-numeric:tabular-nums; color:var(--text-secondary);}
+  td.rate{font-size:12px; color:var(--text-secondary); text-align:right;}
+
+  .supplier-name{font-weight:500; color:var(--text-primary); display:block; white-space:normal; line-height:1.3;}
+  .supplier-gstin{display:block; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-tertiary);}
+  /* POS + ITC-eligibility, per row, on the identity block (D-021 / D-028) */
+  .idchips{display:block; margin-top:2px; font-size:12px; line-height:1.3; white-space:nowrap;}
+  .idchips .pos{color:var(--text-secondary); font-weight:500;}
+  .idchips .sep{color:var(--ink-500); margin:0 4px;}
+  .idchips .elig{color:var(--text-tertiary);}
+  .idchips .elig.blocked{color:var(--danger); font-weight:500;}
+
+  /* doc-type chip */
+  .doc{
+    display:inline-block; padding:2px 4px; border:1px solid var(--border-strong); border-radius:2px;
+    font-size:12px; font-weight:500; color:var(--text-secondary); background:var(--paper-0);
+  }
+  .doc.cn{border-color:var(--amber-700); color:var(--amber-700); background:var(--amber-050);}
+  .doc.dn{border-color:var(--blue-700); color:var(--blue-700); background:var(--blue-050);}
+
+  /* delta */
+  .delta{display:flex; flex-direction:column; align-items:flex-end; gap:2px; line-height:1.25;}
+  .delta .d1{font-size:12px; font-weight:600;}
+  .delta .d2{font-size:12px; color:var(--text-secondary);}
+  .delta .zero{color:var(--text-tertiary); font-weight:400;}
+  .delta .flagword{font-size:12px; font-weight:600; color:var(--amber-700); text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* accessible checkbox */
+  .cbx{width:16px; height:16px; margin:0; accent-color:var(--green-700);}
+  /* select-all lives in the colrow selection header: same 16px control, indeterminate when the
+     bucket is partly selected; deemed-locked rows are never in its set (03-design-system §5 DataGrid) */
+  thead tr.colrow th .cbx{vertical-align:middle;}
+
+  /* ---------- Matched-tab frame (variant): the bulk-accept state the core loop is sold on ---------- */
+  .matched-frame .variant-body{padding:0;}
+  .matched-frame .tabs{padding:0 16px;}
+  .matched-frame .tab:first-child{margin-left:0;}
+  .matched-frame .grid-scroll{padding-bottom:0;}
+  tbody.rec tr.more td{
+    height:36px; font-size:12px; color:var(--text-tertiary); white-space:nowrap;
+    border-bottom:1px solid var(--border-default); background:var(--bg-page);
+  }
+  .selection-footer.inframe{position:static; box-shadow:none; border-top:1px solid var(--border-strong);}
+
+  /* subordinate trace line */
+  .traceline{display:flex; align-items:flex-start; justify-content:space-between; gap:16px;}
+  .trace-txt{font-size:12px; color:var(--text-secondary); max-width:760px;}
+  .trace-txt .k{color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.04em; font-weight:500; margin-right:4px;}
+  .trace-txt .num{font-variant-numeric:tabular-nums; color:var(--text-primary); font-weight:500;}
+  .trace-right{display:flex; align-items:center; gap:8px; flex-shrink:0;}
+
+  .marker{
+    display:inline-block; font-size:12px; font-weight:500; margin-right:8px;
+    padding:0 4px; border-left:2px solid var(--info); color:var(--info);
+  }
+  .marker.changed{border-left-color:var(--red-700); color:var(--red-700);}
+  .marker.locked{border-left-color:var(--grey-600); color:var(--grey-600);}
+
+  .warn16{
+    display:block; margin-top:4px; padding:4px 8px;
+    background:var(--amber-050); border-left:2px solid var(--amber-700);
+    color:var(--amber-700); font-size:12px; font-weight:500;
+  }
+
+  /* StateChip — icon + label + colour */
+  .state-chip{
+    display:inline-flex; align-items:center; gap:4px;
+    padding:2px 8px; border-radius:999px; font-size:12px; font-weight:500; white-space:nowrap;
+    border:1px solid transparent;
+  }
+  .state-chip .ico{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:12px; line-height:1;}
+  .state-open{background:var(--paper-2); color:var(--state-open); border-color:var(--rule-1);}
+  .state-approved{background:var(--green-050); color:var(--state-approved); border-color:var(--green-700);}
+  .state-rejected{background:var(--red-050); color:var(--state-rejected); border-color:var(--red-700);}
+  .state-returned{background:var(--amber-050); color:var(--state-returned); border-color:var(--amber-700);}
+  .state-deemed{background:var(--grey-100); color:var(--state-deemed); border-color:var(--rule-2);}
+
+  /* row actions */
+  .rowactions{display:flex; gap:4px;}
+  .ra-btn{
+    border:1px solid var(--border-strong); background:var(--paper-0); color:var(--text-secondary);
+    padding:2px 8px; font-size:12px; border-radius:2px; line-height:1.5;
+  }
+  .ra-btn:hover{background:var(--bg-inset);}
+  .ra-btn.accept:hover{border-color:var(--accent); color:var(--accent);}
+  .ra-btn.reject:hover{border-color:var(--danger); color:var(--danger);}
+  .ra-btn.pend:hover{border-color:var(--warning); color:var(--warning);}
+  /* disabled ≠ deemed: paper-1 + hairline, no grey-100 fill */
+  .ra-btn[disabled]{
+    background:var(--paper-1); border-color:var(--rule-1); color:var(--ink-500);
+    cursor:not-allowed; text-decoration:line-through;
+  }
+  .gate-why{font-size:12px; color:var(--text-tertiary); margin-left:4px;}
+
+  /* deemed-locked row: rule-2 border + inset fill + left bar. Distinct from open + disabled. */
+  tbody.rec.deemed tr.vals td{
+    background:var(--grey-100); color:var(--grey-600);
+    border-top:1px solid var(--border-strong);
+  }
+  tbody.rec.deemed tr.vals td:first-child{box-shadow:inset 3px 0 0 var(--rule-2);}
+  tbody.rec.deemed tr.trace td{
+    background:var(--grey-100); border-bottom:1px solid var(--border-strong);
+  }
+  tbody.rec.deemed tr.trace td:first-child{box-shadow:inset 3px 0 0 var(--rule-2);}
+  tbody.rec.deemed .supplier-name{color:var(--grey-600); font-weight:500;}
+  tbody.rec.deemed:hover tr.vals td{background:var(--grey-100);}
+
+  /* ---------- Sticky selection footer ---------- */
+  .selection-footer{
+    position:fixed; bottom:0; left:0; right:0;
+    background:var(--paper-0); border-top:1px solid var(--border-default);
+    box-shadow:0 -1px 0 var(--rule-1), 0 8px 24px rgb(0 0 0 / 0.08);
+    padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    z-index:5;
+  }
+  .selection-footer .left{display:flex; align-items:center; gap:16px; font-size:13px;}
+  .footer-actions{display:flex; gap:8px;}
+  .fbtn{
+    min-height:40px; padding:8px 16px; font-size:13px; font-weight:500; border-radius:2px;
+    border:1px solid var(--border-strong); background:var(--paper-0); color:var(--text-secondary);
+  }
+  .fbtn.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
+  .fbtn.primary:hover{background:var(--accent-hover);}
+  .fbtn.destructive{color:var(--danger); border-color:var(--danger); background:var(--paper-0);}
+  .fbtn.destructive:hover{background:var(--red-050);}
+  .selection-footer .footer-right{display:flex; flex-direction:column; align-items:flex-end; gap:4px;}
+  .footer-progress{font-size:13px; color:var(--text-tertiary);}
+  .footer-progress b{color:var(--text-primary); font-weight:600;}
+  /* keyboard legend — the power-user path, taught on the screen, not in the docs */
+  .keylegend{font-size:12px; color:var(--text-tertiary); display:flex; align-items:center; gap:4px; flex-wrap:wrap;}
+  .keylegend .lbl{text-transform:uppercase; letter-spacing:0.04em; font-weight:500; margin-right:4px;}
+  .keylegend kbd{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; line-height:1.4;
+    padding:0 4px; border:1px solid var(--border-strong); border-radius:2px;
+    background:var(--bg-inset); color:var(--text-secondary);
+  }
+
+  /* ---------- Variant panels ---------- */
+  .variants{border-top:1px solid var(--border-strong); background:var(--bg-surface); padding:24px 24px 96px;}
+  .variants-head{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-tertiary);
+    font-weight:500; margin-bottom:16px;
+  }
+  .variant{background:var(--paper-0); border:1px solid var(--border-strong); margin-bottom:24px;}
+  .variant-cap{
+    padding:8px 16px; border-bottom:1px solid var(--border-default); background:var(--bg-inset);
+    font-size:12px; color:var(--text-secondary);
+  }
+  .variant-cap b{font-weight:600; color:var(--text-primary);}
+  .variant-body{padding:32px 24px;}
+
+  /* the all-clear empty state — designed at 25px */
+  .emptystate{
+    border:1px solid var(--border-strong); background:var(--paper-0);
+    padding:48px 32px; text-align:center; max-width:640px; margin:0 auto;
+  }
+  .emptystate .tick{display:block; margin:0 auto 16px;}
+  .emptystate .tick path{
+    stroke:var(--accent); stroke-width:3; fill:none; stroke-linecap:square;
+    stroke-dasharray:48; stroke-dashoffset:0;
+    animation:draw 400ms cubic-bezier(0.2,0,0,1) 1;
+  }
+  @keyframes draw{from{stroke-dashoffset:48;} to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .emptystate .tick path{animation:fade 400ms linear 1;}
+    @keyframes fade{from{opacity:0;} to{opacity:1;}}
+  }
+  .emptystate h2{font-size:25px; font-weight:600; margin:0 0 8px; letter-spacing:-0.01em;}
+  .emptystate .count{
+    font-size:16px; color:var(--text-secondary); margin:0 0 24px;
+    font-variant-numeric:tabular-nums;
+  }
+  .emptystate .count b{font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--text-primary);}
+  .emptystate .next{
+    display:inline-flex; align-items:center; min-height:40px; padding:8px 24px;
+    background:var(--accent); border:1px solid var(--accent); color:var(--on-accent);
+    font-size:13px; font-weight:500; border-radius:2px; text-decoration:none;
+  }
+  .emptystate .next:hover{background:var(--accent-hover);}
+  .emptystate .foot{font-size:12px; color:var(--text-tertiary); margin:16px 0 0;}
+
+  /* accepted-row variant — the fifth StateChip, rendered as a single grid row */
+  .acceptedrow{
+    border:1px solid var(--border-default); background:var(--paper-0);
+    display:grid; grid-template-columns:164px 44px 1fr; align-items:start;
+    column-gap:16px; padding:12px 16px;
+  }
+  .acceptedrow .ar-trace{grid-column:1 / -1; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-top:12px; padding-top:12px; border-top:1px solid var(--border-default);}
+  table.ar-fig{border-collapse:collapse; width:100%;}
+  table.ar-fig th, table.ar-fig td{padding:2px 8px; font-size:12px; text-align:left; white-space:nowrap;}
+  table.ar-fig th{font-weight:500; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.04em; border-bottom:1px solid var(--border-strong);}
+  table.ar-fig td{font-size:13px;}
+  table.ar-fig td.k{font-size:12px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.04em; font-weight:500;}
+  table.ar-fig td.code{font-family:'IBM Plex Mono',monospace; font-size:12px;}
+  table.ar-fig td.dt{font-size:12px; color:var(--text-secondary);}
+  table.ar-fig th.num, table.ar-fig td.num{text-align:right;}
+  table.ar-fig td.dim{color:var(--text-tertiary);}
+
+  /* Toast (03 §5: info/success/warning/danger) — danger instances, the §S4 write-failure state.
+     Top-right in the running app; drawn here on its own rail. Tokens only, 2px radius,
+     no elevation and no transition — the entry/exit motion is §4's build contract. */
+  .toast-rail{display:flex; flex-direction:column; align-items:flex-end; gap:8px; margin-bottom:24px;}
+  .toast{
+    display:flex; align-items:flex-start; gap:8px; width:472px; max-width:100%;
+    border:1px solid var(--border-strong); border-radius:2px; padding:12px;
+  }
+  .toast-danger{background:var(--red-050); border-color:var(--red-700);}
+  .toast .ico{font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; line-height:1.3;}
+  .toast-danger .ico{color:var(--red-700);}
+  .toast .t-body{flex:1;}
+  .toast .t-title{font-size:13px; font-weight:600; margin-bottom:2px;}
+  .toast-danger .t-title{color:var(--red-700);}
+  .toast .t-msg{font-size:12px; color:var(--text-secondary);}
+  .toast .t-msg b{font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--text-primary);}
+  .toast .t-act{
+    margin-top:8px; min-height:28px; padding:4px 12px; border-radius:2px;
+    background:var(--paper-0); border:1px solid var(--border-strong);
+    color:var(--text-primary); font-size:12px; font-weight:500;
+  }
+  .toast .t-close{
+    background:none; border:0; padding:0 2px; font-size:14px; line-height:1.2;
+    color:var(--ink-700);
+  }
+
+  /* ReasonCapture */
+  .popover{
+    width:352px; background:var(--paper-0); border:1px solid var(--border-strong);
+    box-shadow:0 1px 0 var(--rule-1), 0 8px 24px rgb(0 0 0 / 0.08);
+    padding:16px;
+  }
+  .popover-title{font-size:13px; font-weight:600; margin-bottom:2px;}
+  .popover-sub{font-size:12px; color:var(--text-tertiary); margin-bottom:12px;}
+  .popover label{display:block; font-size:12px; font-weight:500; color:var(--text-secondary); margin-bottom:4px;}
+  .popover textarea{
+    width:100%; min-height:64px; border:1px solid var(--field-border); border-radius:2px;
+    padding:8px; font-family:'IBM Plex Sans',sans-serif; font-size:13px; color:var(--text-primary);
+    resize:none; background:var(--paper-1);
+  }
+  .popover .quickpicks{display:flex; flex-wrap:wrap; gap:4px; margin:12px 0;}
+  .qp{border:1px solid var(--border-default); background:var(--paper-1); color:var(--text-secondary); font-size:12px; padding:4px 8px; border-radius:2px;}
+  .consequence{
+    font-size:12px; color:var(--text-secondary); background:var(--blue-050);
+    border-left:2px solid var(--info); padding:8px; margin:12px 0;
+  }
+  .popover .actions{display:flex; justify-content:flex-end; gap:8px; margin-top:12px;}
+  .popover .actions button{min-height:40px; padding:8px 16px; font-size:13px; border-radius:2px;}
+  .popover .actions .cancel{border:1px solid var(--border-strong); background:var(--paper-0); color:var(--text-secondary);}
+  .popover .actions .submit{border:1px solid var(--danger); background:var(--danger); color:#fff;}
+
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+</style>
+
+<div class="shell">
+  <nav class="nav">
+    <div class="brand">Mehra &amp; Associates<span>Chartered Accountants</span></div>
+    <ul>
+      <li><a href="01-dashboard.html">Dashboard</a></li>
+      <li><a href="#" class="active">Clients</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#">Billing</a></li>
+    </ul>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="clientline">
+        <button class="switcher" aria-haspopup="listbox">
+          <span class="nm">Shakti Polymers Pvt Ltd</span>
+          <span class="caret" aria-hidden="true">&#9662;</span>
+          <span class="sr-only">switch client</span>
+        </button>
+        <span class="gstin mono">07AABCS1234F1ZT</span>
+        <button class="period-switch" aria-haspopup="listbox">Period <b>Aug 2026</b><span class="caret" aria-hidden="true">&#9662;</span></button>
+        <a class="backlink" href="01-dashboard.html">All clients</a>
+      </div>
+      <div class="clock-banner" role="status" aria-live="polite">
+        <span class="days">3d</span>
+        <span class="dates">
+          <span>GSTR-2B generates <b>14 Sep</b></span>
+          <span>Recompute 2B until you file 3B <b>20 Sep</b></span>
+        </span>
+      </div>
+    </header>
+
+    <nav class="steps" aria-label="Client period steps">
+      <a class="step" href="03-import.html"><b>01</b>Import</a>
+      <a class="step active" href="#" aria-current="step"><b>02</b>Worklist</a>
+      <a class="step" href="04-chase.html"><b>03</b>Chase</a>
+      <a class="step" href="05-export.html"><b>04</b>Export</a>
+    </nav>
+
+    <div class="tabs" role="tablist" aria-label="Match buckets">
+      <button class="tab" role="tab" aria-selected="false">Matched <b>232</b></button>
+      <button class="tab active" role="tab" aria-selected="true">Mismatched <b>12</b></button>
+      <button class="tab" role="tab" aria-selected="false">Supplier not filed <b>41</b></button>
+    </div>
+
+    <div class="filterbar">
+      <span class="label">Filter</span>
+      <button class="chip-filter" aria-pressed="false">In IMS only <b>2</b></button>
+      <button class="chip-filter" aria-pressed="false">Head mismatch <b>1</b></button>
+      <button class="chip-filter" aria-pressed="false">Cross-period arrival <b>1</b></button>
+      <button class="chip-filter" aria-pressed="false">Credit notes <b>2</b></button>
+      <button class="chip-filter" aria-pressed="false">Carried from Jul <b>2</b></button>
+      <span class="gate-why">No filter applied — all 12 mismatched rows shown.</span>
+    </div>
+
+    <div class="rulebar">
+      <span class="k">Before matching</span>
+      <span>Excluded by rule — <b>25 rows</b>: reverse charge 14 · imports IMPG/IMPGSEZ 5 · ISD credits 6. <b>280</b> rows go to matching.</span>
+      <button class="drill">Show excluded rows</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <span class="k">Matched, never chased</span>
+      <span>Exempt / nil-rated — <b>18 rows</b>, matched against IMS like any other row (row 10 below is one of them) but never routed to &ldquo;supplier not filed&rdquo;</span>
+      <button class="drill">Show the 18 rows</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <span class="k">Saved, not filed</span>
+      <span><b>4 rows</b> &mdash; the supplier has saved these in GSTR-1 but not filed; they match on figures but are never bulk-accepted and stay on the chase list until filed by the 11th. Shown outside the three tabs; not counted in Matched.</span>
+      <button class="drill">Show the 4 rows</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <span class="k">Tolerance</span>
+      <span>3 documents differing by &le; &#8377;1 &mdash; largest &#8377;0.40, Trimurti Polymers INV/1120/26-27, books <b>84,200.00</b> against IMS <b>84,200.40</b> &mdash; were matched clean under the &plusmn;&#8377;1 rule, not flagged here</span>
+      <button class="drill">See in Matched</button>
+    </div>
+
+    <div class="grid-scroll">
+      <table class="grid">
+        <colgroup>
+          <col style="width:40px"><col style="width:164px"><col style="width:44px">
+          <col style="width:111px"><col style="width:62px"><col style="width:65px"><col style="width:53px"><col style="width:45px"><col style="width:45px"><col style="width:53px"><col style="width:55px">
+          <col style="width:71px">
+          <col style="width:111px"><col style="width:62px"><col style="width:65px"><col style="width:53px"><col style="width:45px"><col style="width:45px"><col style="width:53px"><col style="width:53px">
+        </colgroup>
+        <thead>
+          <tr class="grouprow">
+            <th class="froz froz-1"></th><th class="froz froz-2"></th><th class="froz froz-3"></th>
+            <th class="g-books" colspan="8">As per books — purchase register</th>
+            <th class="g-delta">&Delta;</th>
+            <th class="g-ims" colspan="8">As per IMS — supplier filed</th>
+          </tr>
+          <tr class="colrow">
+            <th class="froz froz-1"><input class="cbx" type="checkbox" id="sel-all" aria-label="Select all 11 selectable mismatched rows &mdash; 2 of 11 selected, 1 row locked"></th>
+            <th class="froz froz-2">Supplier</th>
+            <th class="froz froz-3">Doc<span class="sr-only"> type</span></th>
+            <th class="blockstart">Invoice no</th><th>Date</th><th class="num">Taxable</th><th class="num">IGST</th><th class="num">CGST</th><th class="num">SGST</th><th class="num">Cess</th><th class="num">Rate</th>
+            <th class="num blockstart">Diff<span class="sr-only">erence</span></th>
+            <th class="blockstart">Invoice no</th><th>Date</th><th class="num">Taxable</th><th class="num">IGST</th><th class="num">CGST</th><th class="num">SGST</th><th class="num">Cess</th><th class="num">Rate</th>
+          </tr>
+        </thead>
+
+        <!-- 1 · HEAD MISMATCH — IGST vs CGST+SGST, 5% rate -->
+        <tbody class="rec selected">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" checked aria-label="Select Varnika Cotton Mills INV/1765/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Varnika Cotton Mills</span><span class="supplier-gstin">08AAFFV3345K1ZV</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart">INV/1765/26-27</td><td class="dt">18-08-26</td><td class="num">1,76,000</td><td class="num">8,800</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">5%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1 zero">0</span><span class="flagword">head</span></span></td>
+            <td class="code blockstart">INV/1765/26-27</td><td class="dt">18-08-26</td><td class="num">1,76,000</td><td class="num dim">&mdash;</td><td class="num">4,400</td><td class="num">4,400</td><td class="num dim">&mdash;</td><td class="rate">5%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="k">Head mismatch</span>Books charge IGST <span class="num">8,800</span>; IMS reports CGST <span class="num">4,400</span> + SGST <span class="num">4,400</span>. Tax total is equal, the head is not. Supplier 08 (Rajasthan) &rarr; recipient 07 (Delhi) is inter-state, so IGST is correct and the place of supply on the supplier's return is wrong. ITC as charged in IMS is not claimable &mdash; ask for a credit note and a re-issue.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 2 · CREDIT NOTE — pend allowed, one-tax-period limit stated on the row -->
+        <tbody class="rec selected">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" checked aria-label="Select Kwality Packaging Industries CN/0142/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Kwality Packaging Industries</span><span class="supplier-gstin">06AAAFK7723N1Z3</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc cn">CN</span></td>
+            <td class="code blockstart">CN/0142/26-27</td><td class="dt">09-08-26</td><td class="num">46,500</td><td class="num">8,370</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1">&minus;1,200</span><span class="d2">&minus;216</span></span></td>
+            <td class="code blockstart">CN/0142/26-27</td><td class="dt">09-08-26</td><td class="num">45,300</td><td class="num">8,154</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="k">Rule trace</span>Matched on GSTIN + normalised invoice number + FY 26-27. Taxable differs <span class="num">1,200</span> (books higher), IGST <span class="num">216</span>. A credit note reduces your ITC &mdash; accepting the IMS figure reverses <span class="num">8,154</span>, not <span class="num">8,370</span>.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend" aria-describedby="gate-cn-1">Pend</button>
+                </div>
+                <span class="gate-why" id="gate-cn-1">Pending allowed &mdash; limited to one tax period (Oct-2025 IMS enhancement): action it by the Sep 2026 period</span>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 3 · CREDIT NOTE — pend allowed with the one-period limit; duplicate-number-across-FY explained honestly -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Deccan Chemicals CN/0088/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Deccan Chemicals Pvt Ltd</span><span class="supplier-gstin">29AABCD5567P1ZX</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc cn">CN</span></td>
+            <td class="code blockstart">CN/0088/26-27</td><td class="dt">12-08-26</td><td class="num">67,000</td><td class="num">12,060</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1">&minus;5,500</span><span class="d2">&minus;990</span></span></td>
+            <td class="code blockstart">CN/0088/26-27</td><td class="dt">12-08-26</td><td class="num">61,500</td><td class="num">11,070</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="k">Rule trace</span>Matched on GSTIN + number + FY 26-27; credit-note value differs <span class="num">5,500</span>. The same number CN/0088 exists in FY 24-25 for this GSTIN &mdash; FY is part of the matching key, so the two are distinct documents and the FY 24-25 one is not in scope for this period.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend" aria-describedby="gate-cn-2">Pend</button>
+                </div>
+                <span class="gate-why" id="gate-cn-2">Pending allowed &mdash; limited to one tax period (Oct-2025 IMS enhancement): action it by the Sep 2026 period</span>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 4 · GSTIN differs — honest replacement for the old "shown Accepted" row -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Nandivara Steel Traders INV/0334/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Nandivara Steel Traders</span><span class="supplier-gstin">36AAGFN2245M1Z2</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart">INV/0334/26-27</td><td class="dt">11-08-26</td><td class="num">2,18,900</td><td class="num">39,402</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1 zero">0</span><span class="flagword">gstin</span></span></td>
+            <td class="code blockstart">INV/0334/26-27</td><td class="dt">11-08-26</td><td class="num">2,18,900</td><td class="num">39,402</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="k">Not matched</span>Number, date and every tax figure agree, but the GSTIN does not: books <span class="num">36AAGFN2245M1Z2</span> &middot; IMS <span class="num">36AAGFN2245M1ZZ</span>. The 15th character is a check digit, so two numbers identical in the first fourteen cannot both be valid &mdash; the IMS GSTIN fails the check digit (it computes to <span class="num">2</span>). This is a corrupt registration number, not a different taxpayer. The GSTIN key fails, so this is <em>not</em> a match. Confirm the number printed on the bill before acting &mdash; accepting claims ITC against a registration your books do not name.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 5 · Rejected with reason -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Ekta Enterprises INV/0456/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Ekta Enterprises</span><span class="supplier-gstin">03AAEFE8891Q1ZQ</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart">INV/0456/26-27</td><td class="dt">02-08-26</td><td class="num">2,96,000</td><td class="num">53,280</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1">+8,000</span><span class="d2">+1,440</span></span></td>
+            <td class="code blockstart">INV/0456/26-27</td><td class="dt">02-08-26</td><td class="num">3,04,000</td><td class="num">54,720</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="k">Rule trace</span>Matched on GSTIN + number; IMS taxable is <span class="num">8,000</span> higher. <span class="k">Reason</span>Goods partly returned 18 Aug, credit note awaited. Rejecting returns the document to the supplier's IMS and re-surfaces it through his GSTR-1A.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-rejected"><span class="ico" aria-hidden="true">&#10005;</span>Rejected</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 6 · CROSS-PERIOD ARRIVAL -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Bharat Rubber Works INV/0620/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Bharat Rubber Works</span><span class="supplier-gstin">27AAFFB2290H1ZK</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart">INV/0620/26-27</td><td class="dt">24-07-26</td><td class="num">1,45,000</td><td class="num">26,100</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1 zero">0</span><span class="flagword">period</span></span></td>
+            <td class="code blockstart">INV/0620/26-27</td><td class="dt">24-07-26</td><td class="num">1,45,000</td><td class="num">26,100</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="marker">carried from Jul 2026</span>
+                <span class="k">Cross-period arrival</span>Invoice dated 24 Jul 26; the supplier reported it in his <b>Aug 2026</b> GSTR-1, so it lands in your Aug IMS. Matched against your <b>Jul 2026</b> register row &mdash; every figure agrees. This was never "supplier not filed", so it is not on the chase list. Accept here and the ITC lands in the Aug 2B.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 7 · Changed after action (GSTR-1A amendment) -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Om Sai Traders GST-0764"></td>
+            <td class="froz froz-2"><span class="supplier-name">Om Sai Traders</span><span class="supplier-gstin">24AAOFO9987T1ZP</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart">GST-0764</td><td class="dt">15-08-26</td><td class="num">55,400</td><td class="num">9,972</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1">+2,100</span><span class="d2">+378</span></span></td>
+            <td class="code blockstart">GST-0764</td><td class="dt">15-08-26</td><td class="num">57,500</td><td class="num">10,350</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="marker changed">changed after action</span>
+                <span class="k">Rule trace</span>Amended through the supplier's GSTR-1A on 11 Sep: IMS taxable revised up <span class="num">2,100</span> after you accepted on 08 Sep. Your accept was cleared &mdash; decide again on the amended figures.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 8 · Ageing pend, carried, rate differs, s.16(4) warning -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Kwality Packaging Industries INV/0998/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Kwality Packaging Industries</span><span class="supplier-gstin">06AAAFK7723N1Z3</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart">INV/0998/26-27</td><td class="dt">29-07-26</td><td class="num">28,600</td><td class="num">5,148</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1 zero">0</span><span class="d2">&minus;3,718</span></span></td>
+            <td class="code blockstart">INV/0998/26-27</td><td class="dt">29-07-26</td><td class="num">28,600</td><td class="num">1,430</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">5%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="marker">carried from Jul 2026</span>
+                <span class="k">Rule trace</span>Taxable agrees; the rate does not &mdash; books 18%, IMS 5%, so IGST differs <span class="num">3,718</span>. Pended 12 Aug 2026 awaiting the supplier's confirmation of the HSN.
+                <span class="warn16">Ageing pend &mdash; s.16(4) cut-off for an FY 2026-27 invoice: 30 Nov 2027 or the FY 26-27 annual return, whichever is earlier. A pend that quietly ages out is lost ITC.</span>
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-returned"><span class="ico" aria-hidden="true">&#8226;</span>Pending</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 9 · In IMS only, 5% -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Ganesh Poly Bags INV/0212/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Ganesh Poly Bags</span><span class="supplier-gstin">33AGZPG6612D1ZF</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">2B eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart dim">&mdash;</td><td class="dt dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate dim">&mdash;</td>
+            <td class="num blockstart"><span class="delta"><span class="d1">+39,900</span><span class="flagword">ims only</span></span></td>
+            <td class="code blockstart">INV/0212/26-27</td><td class="dt">21-08-26</td><td class="num">39,900</td><td class="num">1,995</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">5%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="k">In IMS only</span>No row in the purchase register under this GSTIN for FY 26-27. The supplier has filed and your books are short &mdash; look for an unbooked bill before rejecting. This is the opposite of "supplier not filed": Ganesh Poly Bags is <em>not</em> on the chase list.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 10 · Exempt in books vs 18% intra-state in IMS (CGST+SGST) -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Ramesh Traders INV/0987/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Ramesh Traders</span><span class="supplier-gstin">07AJTPR1123H1Z2</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">exempt in books</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart">INV/0987/26-27</td><td class="dt">24-08-26</td><td class="num">62,300</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">Exempt</td>
+            <td class="num blockstart"><span class="delta"><span class="d1 zero">0</span><span class="d2">+11,214</span></span></td>
+            <td class="code blockstart">INV/0987/26-27</td><td class="dt">24-08-26</td><td class="num">62,300</td><td class="num dim">&mdash;</td><td class="num">5,607</td><td class="num">5,607</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="k">Rule trace</span>Taxable agrees. Your books treat the supply as exempt and carry no ITC; IMS reports it at 18% intra-state (CGST <span class="num">5,607</span> + SGST <span class="num">5,607</span>, both 07 Delhi). Confirm the HSN with the supplier &mdash; accepting claims <span class="num">11,214</span> of ITC your register does not carry.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 11 · In IMS only — coal at 18%, no cess (Sept-2025 rationalisation) -->
+        <tbody class="rec">
+          <tr class="vals">
+            <td class="froz froz-1"><input class="cbx" type="checkbox" aria-label="Select Suryoday Coal Depot INV/0455/26-27"></td>
+            <td class="froz froz-2"><span class="supplier-name">Suryoday Coal Depot</span><span class="supplier-gstin">23AAFFS4477K1ZV</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">2B eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc">B2B</span></td>
+            <td class="code blockstart dim">&mdash;</td><td class="dt dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate dim">&mdash;</td>
+            <td class="num blockstart"><span class="delta"><span class="d1">+2,00,000</span><span class="flagword">ims only</span></span></td>
+            <td class="code blockstart">INV/0455/26-27</td><td class="dt">06-08-26</td><td class="num">2,00,000</td><td class="num">36,000</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="k">In IMS only</span>Coal at <b>18%</b>, no compensation cess. The September 2025 rationalisation moved coal, lignite and peat from 5% to 18% and withdrew the cess on coal &mdash; compensation cess now survives only on the tobacco / pan-masala tail, so a cess figure on this document would itself be the error. No register row: the purchase was booked to the Sep register. ITC exposed here is <span class="num">36,000</span>, all IGST.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+
+        <!-- 12 · DEEMED-LOCKED — carried Jul document, no action buttons -->
+        <tbody class="rec deemed">
+          <tr class="vals">
+            <td class="froz froz-1"><span class="sr-only">Locked — cannot be selected</span></td>
+            <td class="froz froz-2"><span class="supplier-name">Metro Auto Components Pvt Ltd</span><span class="supplier-gstin">27AABCM8812J1ZA</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">·</span><span class="elig">ITC eligible</span></span></td>
+            <td class="froz froz-3"><span class="doc dn">DN</span></td>
+            <td class="code blockstart">DN/0031/26-27</td><td class="dt">19-07-26</td><td class="num">88,000</td><td class="num">15,840</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+            <td class="num blockstart"><span class="delta"><span class="d1">+4,400</span><span class="d2">+792</span></span></td>
+            <td class="code blockstart">DN/0031/26-27</td><td class="dt">19-07-26</td><td class="num">92,400</td><td class="num">16,632</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+          </tr>
+          <tr class="trace"><td colspan="20">
+            <div class="traceline">
+              <div class="trace-txt">
+                <span class="marker locked">deemed 14 Aug 2026 &middot; locked</span>
+                <span class="k">System deemed</span>Never actioned before GSTR-2B generated for Jul 2026, so GSTN deemed it accepted on <b>14 Aug 2026</b>. Recorded as actor <b>system:deemed</b>, not as your acceptance. Deeming alone did not shut the door &mdash; a reject plus Recompute 2B would still have worked after it; the Jul period closed when Shakti&rsquo;s Jul GSTR-3B was filed on <b>20 Aug 2026</b>. The <span class="num">792</span> of excess ITC now has to be reversed in your Aug GSTR-3B. Shown here for the reversal, not for a decision.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-deemed"><span class="ico" aria-hidden="true">&#9632;</span>Deemed &middot; locked</span>
+              </div>
+            </div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ---------- Variant panels: designed states not on the live screen ---------- -->
+    <section class="variants">
+      <div class="variants-head">Designed states &mdash; shown as variants of this screen</div>
+
+      <div class="variant matched-frame">
+        <div class="variant-cap"><b>Matched tab</b> &mdash; the bulk-accept state, drawn as it stood before the 09 Sep bulk action. Select-all in the selection header checks every selectable row in the bucket under the current filter (deemed-locked rows are never in its set; a partial selection renders it indeterminate), and the footer count becomes the action's scope: one click, <b>232</b> audit events. Three of the 232 rows shown; row 1 is the tolerance match named in the rule bar; the 4 saved-not-filed rows are excluded from this select-all.</div>
+        <div class="variant-body">
+          <div class="tabs" role="tablist" aria-label="Match buckets (Matched view)">
+            <button class="tab active" role="tab" aria-selected="true">Matched <b>232</b></button>
+            <button class="tab" role="tab" aria-selected="false">Mismatched <b>12</b></button>
+            <button class="tab" role="tab" aria-selected="false">Supplier not filed <b>41</b></button>
+          </div>
+          <div class="grid-scroll">
+            <table class="grid">
+              <colgroup>
+                <col style="width:40px"><col style="width:164px"><col style="width:44px">
+                <col style="width:111px"><col style="width:62px"><col style="width:65px"><col style="width:53px"><col style="width:45px"><col style="width:45px"><col style="width:53px"><col style="width:55px">
+                <col style="width:71px">
+                <col style="width:111px"><col style="width:62px"><col style="width:65px"><col style="width:53px"><col style="width:45px"><col style="width:45px"><col style="width:53px"><col style="width:53px">
+              </colgroup>
+              <thead>
+                <tr class="grouprow">
+                  <th class="froz froz-1"></th><th class="froz froz-2"></th><th class="froz froz-3"></th>
+                  <th class="g-books" colspan="8">As per books &mdash; purchase register</th>
+                  <th class="g-delta">&Delta;</th>
+                  <th class="g-ims" colspan="8">As per IMS &mdash; supplier filed</th>
+                </tr>
+                <tr class="colrow">
+                  <th class="froz froz-1"><input class="cbx" type="checkbox" checked aria-label="Select all 232 matched rows &mdash; all selected"></th>
+                  <th class="froz froz-2">Supplier</th>
+                  <th class="froz froz-3">Doc<span class="sr-only"> type</span></th>
+                  <th class="blockstart">Invoice no</th><th>Date</th><th class="num">Taxable</th><th class="num">IGST</th><th class="num">CGST</th><th class="num">SGST</th><th class="num">Cess</th><th class="num">Rate</th>
+                  <th class="num blockstart">Diff<span class="sr-only">erence</span></th>
+                  <th class="blockstart">Invoice no</th><th>Date</th><th class="num">Taxable</th><th class="num">IGST</th><th class="num">CGST</th><th class="num">SGST</th><th class="num">Cess</th><th class="num">Rate</th>
+                </tr>
+              </thead>
+
+              <!-- M1 · TOLERANCE MATCH — 0.40 under the ±₹1 rule; the row the rule bar names -->
+              <tbody class="rec selected">
+                <tr class="vals">
+                  <td class="froz froz-1"><input class="cbx" type="checkbox" checked aria-label="Select Trimurti Polymers INV/1120/26-27"></td>
+                  <td class="froz froz-2"><span class="supplier-name">Trimurti Polymers Pvt Ltd</span><span class="supplier-gstin">09AAECT2211Q1Z3</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">&middot;</span><span class="elig">ITC eligible</span></span></td>
+                  <td class="froz froz-3"><span class="doc">B2B</span></td>
+                  <td class="code blockstart">INV/1120/26-27</td><td class="dt">05-08-26</td><td class="num">84,200.00</td><td class="num">15,156.00</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+                  <td class="num blockstart"><span class="delta"><span class="d1 zero">+0.40</span><span class="d2">+0.07</span></span></td>
+                  <td class="code blockstart">INV/1120/26-27</td><td class="dt">05-08-26</td><td class="num">84,200.40</td><td class="num">15,156.07</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+                </tr>
+                <tr class="trace"><td colspan="20">
+                  <div class="traceline">
+                    <div class="trace-txt">
+                      <span class="k">Tolerance match</span>Matched on GSTIN + number + FY 26-27. IMS taxable is <span class="num">0.40</span> higher and IGST <span class="num">0.07</span> higher (18% of the paise), inside the &plusmn;&#8377;1 rule &mdash; a rounding difference, not a dispute, so it sits here and not on Mismatched. Accepting claims the supplier's figure, <span class="num">15,156.07</span>, which is what lands in your 2B.
+                    </div>
+                    <div class="trace-right">
+                      <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                      <div class="rowactions">
+                        <button class="ra-btn accept">Accept</button>
+                        <button class="ra-btn reject">Reject</button>
+                        <button class="ra-btn pend">Pend</button>
+                      </div>
+                    </div>
+                  </div>
+                </td></tr>
+              </tbody>
+
+              <!-- M2 · EXACT MATCH — same supplier as the CN on the Mismatched tab; separate document -->
+              <tbody class="rec selected">
+                <tr class="vals">
+                  <td class="froz froz-1"><input class="cbx" type="checkbox" checked aria-label="Select Deccan Chemicals DCP/0451/26-27"></td>
+                  <td class="froz froz-2"><span class="supplier-name">Deccan Chemicals Pvt Ltd</span><span class="supplier-gstin">29AABCD5567P1ZX</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">&middot;</span><span class="elig">ITC eligible</span></span></td>
+                  <td class="froz froz-3"><span class="doc">B2B</span></td>
+                  <td class="code blockstart">DCP/0451/26-27</td><td class="dt">19-08-26</td><td class="num">30,000</td><td class="num">5,400</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+                  <td class="num blockstart"><span class="delta"><span class="d1 zero">0</span></span></td>
+                  <td class="code blockstart">DCP/0451/26-27</td><td class="dt">19-08-26</td><td class="num">30,000</td><td class="num">5,400</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">18%</td>
+                </tr>
+                <tr class="trace"><td colspan="20">
+                  <div class="traceline">
+                    <div class="trace-txt">
+                      <span class="k">Rule trace</span>Matched on GSTIN + normalised invoice number + FY 26-27; every figure agrees. This supplier's CN/0088/26-27 is on the Mismatched tab &mdash; a separate document with its own key, so it neither holds this invoice back nor rides on its acceptance.
+                    </div>
+                    <div class="trace-right">
+                      <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                      <div class="rowactions">
+                        <button class="ra-btn accept">Accept</button>
+                        <button class="ra-btn reject">Reject</button>
+                        <button class="ra-btn pend">Pend</button>
+                      </div>
+                    </div>
+                  </div>
+                </td></tr>
+              </tbody>
+
+              <!-- M3 · EXEMPT, MATCHED — one of the 18 "matched, never chased" rows -->
+              <tbody class="rec selected">
+                <tr class="vals">
+                  <td class="froz froz-1"><input class="cbx" type="checkbox" checked aria-label="Select Ganesh Flour Mills GFM/0263/26-27"></td>
+                  <td class="froz froz-2"><span class="supplier-name">Ganesh Flour Mills</span><span class="supplier-gstin">07AABFG4455H1ZI</span><span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">&middot;</span><span class="elig">exempt in books</span></span></td>
+                  <td class="froz froz-3"><span class="doc">B2B</span></td>
+                  <td class="code blockstart">GFM/0263/26-27</td><td class="dt">27-08-26</td><td class="num">48,750</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">Exempt</td>
+                  <td class="num blockstart"><span class="delta"><span class="d1 zero">0</span></span></td>
+                  <td class="code blockstart">GFM/0263/26-27</td><td class="dt">27-08-26</td><td class="num">48,750</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="rate">0%</td>
+                </tr>
+                <tr class="trace"><td colspan="20">
+                  <div class="traceline">
+                    <div class="trace-txt">
+                      <span class="k">Matched, never chased</span>Exempt on both sides: taxable agrees, no tax on either side, no ITC to claim. Rows like this are matched against IMS like any other, but a missing one is never routed to &ldquo;supplier not filed&rdquo; &mdash; an exempt invoice the supplier does not report is not a filing failure. One of the 18 named in the rule bar.
+                    </div>
+                    <div class="trace-right">
+                      <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                      <div class="rowactions">
+                        <button class="ra-btn accept">Accept</button>
+                        <button class="ra-btn reject">Reject</button>
+                        <button class="ra-btn pend">Pend</button>
+                      </div>
+                    </div>
+                  </div>
+                </td></tr>
+              </tbody>
+
+              <tbody class="rec">
+                <tr class="more"><td class="froz froz-1"></td><td colspan="19">&hellip; 229 more matched rows below, all selected &mdash; <kbd>shift</kbd>+click a range to leave rows out of the bulk action</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="selection-footer inframe">
+            <div class="left">
+              <span><b>232 selected</b></span>
+              <div class="footer-actions">
+                <button class="fbtn primary">Accept 232</button>
+                <button class="fbtn destructive">Reject</button>
+                <button class="fbtn">Pend</button>
+              </div>
+            </div>
+            <div class="footer-right">
+              <div class="footer-progress" role="status" aria-live="polite">
+                <b>2</b> of 243 IMS documents actioned &middot; <b>241</b> open before 2B generates on 14 Sep
+              </div>
+              <div class="keylegend"><span class="lbl">Keys</span><kbd>j</kbd><kbd>k</kbd> move &middot; <kbd>a</kbd><kbd>r</kbd><kbd>p</kbd> accept / reject / pend &middot; <kbd>x</kbd> select &middot; <kbd>shift</kbd>+click for a range</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="variant-cap"><b>Accepted row</b> &mdash; one of the 232 rows on the <b>Matched</b> tab, instantiating <code>state-approved</code>, the fifth StateChip. Also the only <b>17(5) blocked</b> row in the fixture: its &#8377;48,600 is the whole of line <b>4B(1)</b> on the Table-4 tie-out.</div>
+        <div class="variant-body">
+          <div class="acceptedrow">
+            <div class="ar-id">
+              <span class="supplier-name">Rajdhani Interiors &amp; Works</span>
+              <span class="supplier-gstin">07AAGFR8890P1Z6</span>
+              <span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">&middot;</span><span class="elig blocked">17(5) blocked</span></span>
+            </div>
+            <div class="ar-doc"><span class="doc">B2B</span></div>
+            <table class="ar-fig">
+              <tr><th></th><th>Invoice no</th><th>Date</th><th class="num">Taxable</th><th class="num">CGST</th><th class="num">SGST</th><th class="num">Rate</th></tr>
+              <tr><td class="k">Books</td><td class="code">RIW/0212/26-27</td><td class="dt">22-08-26</td><td class="num">2,70,000</td><td class="num">24,300</td><td class="num">24,300</td><td class="num">18%</td></tr>
+              <tr><td class="k">IMS</td><td class="code">RIW/0212/26-27</td><td class="dt">22-08-26</td><td class="num">2,70,000</td><td class="num">24,300</td><td class="num">24,300</td><td class="num">18%</td></tr>
+              <tr><td class="k">&Delta;</td><td colspan="2" class="dim">every field agrees</td><td class="num dim">0</td><td class="num dim">0</td><td class="num dim">0</td><td class="num dim">&mdash;</td></tr>
+            </table>
+            <div class="ar-trace">
+              <div class="trace-txt">
+                <span class="k">Rule trace</span>Matched on GSTIN + normalised invoice number + FY 26-27; every figure agrees, so it sits in the Matched tab and was accepted in the 09 Sep bulk action. Col T marks it ineligible under <b>s.17(5)(c)</b> &mdash; works contract for the office fit-out. Accepting is still correct: the credit lands in your 2B at 4A(5) and is reversed at 4B(1), which is where this <span class="num">48,600</span> shows up on the tie-out.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-approved"><span class="ico" aria-hidden="true">&#10003;</span>Accepted</span>
+                <div class="rowactions">
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02-ux.md §S4 error state, drawn: action write fails → row reverts with toast + retry -->
+      <div class="variant">
+        <div class="variant-cap"><b>Action write failed</b> &mdash; the accept on <b>Trimurti Polymers &middot; INV/1120/26-27</b> (row M1 of the Matched frame above) never reached the server. The optimistic row is put back the way it was &mdash; <code>state-open</code>, Accept live again, flagged <b>changed back</b> &mdash; and the <b>Toast</b> (danger) names the action, the document and the retry. Nothing is counted: the frame's footer still reads <b>2</b> of 243 actioned. This is also the forced-failure state from the test's side &mdash; the artefact S9's Playwright case asserts against with the <code>apply_action</code> RPC stubbed to reject (D-043). The second toast is the same failure with the database full, where retry is not the answer.</div>
+        <div class="variant-body">
+          <div class="toast-rail">
+            <div class="toast toast-danger" role="alert">
+              <span class="ico" aria-hidden="true">&#9587;</span>
+              <div class="t-body">
+                <div class="t-title">Accept not saved</div>
+                <div class="t-msg"><b>INV/1120/26-27</b> &middot; Trimurti Polymers Pvt Ltd. The write did not reach the server, so the row is back to <b>No action</b>. Nothing was lost and nothing was recorded against your login.</div>
+                <button class="t-act">Retry accept</button>
+              </div>
+              <button class="t-close" aria-label="Dismiss">&times;</button>
+            </div>
+            <div class="toast toast-danger" role="alert">
+              <span class="ico" aria-hidden="true">&#9587;</span>
+              <div class="t-body">
+                <div class="t-title">Accept not saved &mdash; storage limit reached</div>
+                <div class="t-msg"><b>INV/1120/26-27</b> &middot; Trimurti Polymers Pvt Ltd. The database is full, so the write was refused. Retrying will not help &mdash; contact your admin: storage limit reached; imports and actions paused until space is freed.</div>
+                <button class="t-act">Contact your admin</button>
+              </div>
+              <button class="t-close" aria-label="Dismiss">&times;</button>
+            </div>
+          </div>
+
+          <div class="acceptedrow">
+            <div class="ar-id">
+              <span class="supplier-name">Trimurti Polymers Pvt Ltd</span>
+              <span class="supplier-gstin">09AAECT2211Q1Z3</span>
+              <span class="idchips"><span class="pos">POS 07</span><span class="sep" aria-hidden="true">&middot;</span><span class="elig">ITC eligible</span></span>
+            </div>
+            <div class="ar-doc"><span class="doc">B2B</span></div>
+            <table class="ar-fig">
+              <tr><th></th><th>Invoice no</th><th>Date</th><th class="num">Taxable</th><th class="num">IGST</th><th class="num">Rate</th></tr>
+              <tr><td class="k">Books</td><td class="code">INV/1120/26-27</td><td class="dt">05-08-26</td><td class="num">84,200.00</td><td class="num">15,156.00</td><td class="num">18%</td></tr>
+              <tr><td class="k">IMS</td><td class="code">INV/1120/26-27</td><td class="dt">05-08-26</td><td class="num">84,200.40</td><td class="num">15,156.07</td><td class="num">18%</td></tr>
+              <tr><td class="k">&Delta;</td><td colspan="2" class="dim">inside the &plusmn;&#8377;1 rule</td><td class="num dim">+0.40</td><td class="num dim">+0.07</td><td class="num dim">&mdash;</td></tr>
+            </table>
+            <div class="ar-trace">
+              <div class="trace-txt">
+                <span class="marker changed">changed back</span>
+                <span class="k">Rule trace</span>Accepted at 09:41, put back at 09:41 &mdash; the chip showed <span class="num">Accepted</span> for as long as the write was in flight and no longer. The state you see is the state on the server: no audit event was written, the document is still open, and the 14 Sep deadline still counts it. Decide it again when the toast's retry succeeds.
+              </div>
+              <div class="trace-right">
+                <span class="state-chip state-open"><span class="ico" aria-hidden="true">&#9675;</span>No action</span>
+                <div class="rowactions">
+                  <button class="ra-btn accept">Accept</button>
+                  <button class="ra-btn reject">Reject</button>
+                  <button class="ra-btn pend">Pend</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="variant-cap"><b>Empty state</b> &mdash; Mismatched view, nothing flagged. Rendered for <b>Kaveri Agro Exports Pvt Ltd &middot; Aug 2026</b> (84/0/0 on the dashboard). The checkmark strokes once over 400ms; <code>prefers-reduced-motion</code> collapses it to a fade.</div>
+        <div class="variant-body">
+          <div class="emptystate">
+            <svg class="tick" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M10 25 L20 35 L38 14"></path>
+            </svg>
+            <h2>Nothing mismatched</h2>
+            <p class="count"><b>84</b> of <b>84</b> documents matched clean &mdash; every figure on both sides agrees.</p>
+            <a class="next" href="05-export.html">Export offline-tool JSON</a>
+            <p class="foot">41 suppliers filed on time &middot; 0 chase texts needed &middot; nothing pended into next month</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="variant-cap"><b>ReasonCapture</b> &mdash; reject popover, required-reason state, anchored to Ekta Enterprises INV/0456/26-27 above.</div>
+        <div class="variant-body">
+          <div class="popover">
+            <div class="popover-title">Reject &mdash; Ekta Enterprises &middot; INV/0456/26-27</div>
+            <div class="popover-sub">Reason required. Recorded in the audit log against your login.</div>
+            <label for="rc">Reason</label>
+            <textarea id="rc">Goods partly returned 18 Aug. Credit note awaited; IMS taxable is 8,000 higher than the bill on file.</textarea>
+            <div class="quickpicks">
+              <button class="qp">Goods returned</button>
+              <button class="qp">Duplicate billing</button>
+              <button class="qp">Wrong GSTIN on invoice</button>
+              <button class="qp">Amount disputed</button>
+              <button class="qp">Bill not received</button>
+            </div>
+            <p class="consequence">Rejecting returns this document to the supplier's IMS. It re-surfaces through his GSTR-1A, and the ITC stays out of your 2B until he amends and you accept.</p>
+            <div class="actions">
+              <button class="cancel">Cancel</button>
+              <button class="submit">Confirm reject</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="selection-footer">
+      <div class="left">
+        <span><b>2 selected</b></span>
+        <div class="footer-actions">
+          <button class="fbtn primary">Accept</button>
+          <button class="fbtn destructive">Reject</button>
+          <button class="fbtn">Pend</button>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-progress" role="status" aria-live="polite">
+          <b>234</b> of 243 IMS documents actioned &middot; <b>9</b> open before 2B generates on 14 Sep
+        </div>
+        <div class="keylegend"><span class="lbl">Keys</span><kbd>j</kbd><kbd>k</kbd> move &middot; <kbd>a</kbd><kbd>r</kbd><kbd>p</kbd> accept / reject / pend &middot; <kbd>x</kbd> select &middot; <kbd>shift</kbd>+click for a range</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>document.getElementById("sel-all").indeterminate=true;</script>

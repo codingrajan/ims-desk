@@ -1,0 +1,860 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Rajan Agarwal */
+/**
+ * Worklist grid styles (S8 packet point 1) — class names and token usage
+ * follow design/ims-desk/mockups/02-worklist.html verbatim; tokens
+ * themselves already live in app/globals.css (copied there in S7). Imported
+ * only by WorklistScreen.tsx, never globally, to stay inside this session's
+ * touch list (src/ui/worklist/**).
+ */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-page);
+}
+.tab {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  display: flex;
+  gap: 4px;
+  background: transparent;
+}
+.tab b {
+  font-weight: 600;
+  color: inherit;
+  font-family: var(--font-ibm-plex-mono), monospace;
+}
+.tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+  font-weight: 500;
+}
+.tab.active b {
+  color: var(--text-primary);
+}
+.tab:first-child {
+  margin-left: -16px;
+}
+
+.filterbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-surface);
+}
+.filterbar .label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.chip-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--paper-0);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.chip-filter b {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.chip-filter:hover {
+  background: var(--bg-inset);
+}
+.chip-filter[aria-pressed="true"] {
+  border-color: var(--amber-700);
+  background: var(--amber-050);
+  color: var(--amber-700);
+}
+.chip-filter[aria-pressed="true"] b {
+  color: var(--amber-700);
+}
+.sort-btn {
+  padding: 4px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--paper-0);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.sort-btn:hover {
+  background: var(--bg-inset);
+}
+
+.rulebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-page);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.rulebar .k {
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.rulebar .sep {
+  color: var(--ink-500);
+}
+
+.grid-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 70vh;
+  padding-bottom: 64px;
+}
+table.grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: 1295px;
+}
+table.grid th,
+table.grid td {
+  padding: 0 4px;
+}
+table.grid th:first-child,
+table.grid td:first-child {
+  padding-left: 16px;
+}
+table.grid th:last-child,
+table.grid td:last-child {
+  padding-right: 16px;
+}
+
+/* S26: `<colgroup>`'s `<col style="width">` values (WorklistScreen.tsx) are
+ * not reliably honoured by every column's `th`/`td` in this app's actual
+ * render tree -- confirmed by measurement to be specific to this table's
+ * real page context (a `display:grid` ancestor plus two-axis sticky/scroll),
+ * not reproducible from the same markup+CSS in isolation, and not a
+ * `fullPage` screenshot artifact (`getBoundingClientRect` in a live, viewport
+ * screenshot shows it too). The colgroup stays, matching the mockup 1:1, but
+ * each column's width is now also pinned on the cell itself by position,
+ * which measurement confirmed fixes it. Values match the colgroup verbatim;
+ * update both together.
+ */
+table.grid > thead > tr.colrow > th:nth-child(1),
+table.grid > tbody.rec > tr.vals > td:nth-child(1) {
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+}
+table.grid > thead > tr.colrow > th:nth-child(2),
+table.grid > tbody.rec > tr.vals > td:nth-child(2) {
+  width: 164px;
+  min-width: 164px;
+  max-width: 164px;
+}
+table.grid > thead > tr.colrow > th:nth-child(3),
+table.grid > tbody.rec > tr.vals > td:nth-child(3) {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+}
+table.grid > thead > tr.colrow > th:nth-child(4),
+table.grid > tbody.rec > tr.vals > td:nth-child(4),
+table.grid > thead > tr.colrow > th:nth-child(13),
+table.grid > tbody.rec > tr.vals > td:nth-child(13) {
+  width: 111px;
+  min-width: 111px;
+  max-width: 111px;
+}
+table.grid > thead > tr.colrow > th:nth-child(5),
+table.grid > tbody.rec > tr.vals > td:nth-child(5),
+table.grid > thead > tr.colrow > th:nth-child(14),
+table.grid > tbody.rec > tr.vals > td:nth-child(14) {
+  width: 62px;
+  min-width: 62px;
+  max-width: 62px;
+}
+table.grid > thead > tr.colrow > th:nth-child(6),
+table.grid > tbody.rec > tr.vals > td:nth-child(6),
+table.grid > thead > tr.colrow > th:nth-child(15),
+table.grid > tbody.rec > tr.vals > td:nth-child(15) {
+  width: 65px;
+  min-width: 65px;
+  max-width: 65px;
+}
+table.grid > thead > tr.colrow > th:nth-child(7),
+table.grid > tbody.rec > tr.vals > td:nth-child(7),
+table.grid > thead > tr.colrow > th:nth-child(19),
+table.grid > tbody.rec > tr.vals > td:nth-child(19) {
+  width: 53px;
+  min-width: 53px;
+  max-width: 53px;
+}
+table.grid > thead > tr.colrow > th:nth-child(8),
+table.grid > tbody.rec > tr.vals > td:nth-child(8),
+table.grid > thead > tr.colrow > th:nth-child(9),
+table.grid > tbody.rec > tr.vals > td:nth-child(9),
+table.grid > thead > tr.colrow > th:nth-child(17),
+table.grid > tbody.rec > tr.vals > td:nth-child(17),
+table.grid > thead > tr.colrow > th:nth-child(18),
+table.grid > tbody.rec > tr.vals > td:nth-child(18) {
+  width: 45px;
+  min-width: 45px;
+  max-width: 45px;
+}
+table.grid > thead > tr.colrow > th:nth-child(10),
+table.grid > tbody.rec > tr.vals > td:nth-child(10) {
+  width: 53px;
+  min-width: 53px;
+  max-width: 53px;
+}
+table.grid > thead > tr.colrow > th:nth-child(11),
+table.grid > tbody.rec > tr.vals > td:nth-child(11) {
+  width: 55px;
+  min-width: 55px;
+  max-width: 55px;
+}
+table.grid > thead > tr.colrow > th:nth-child(12),
+table.grid > tbody.rec > tr.vals > td:nth-child(12) {
+  width: 71px;
+  min-width: 71px;
+  max-width: 71px;
+}
+table.grid > thead > tr.colrow > th:nth-child(16),
+table.grid > tbody.rec > tr.vals > td:nth-child(16) {
+  width: 53px;
+  min-width: 53px;
+  max-width: 53px;
+}
+table.grid > thead > tr.colrow > th:nth-child(20),
+table.grid > tbody.rec > tr.vals > td:nth-child(20) {
+  width: 53px;
+  min-width: 53px;
+  max-width: 53px;
+}
+
+th.froz,
+td.froz {
+  position: sticky;
+  z-index: 1;
+  background: var(--paper-0);
+}
+th.froz {
+  z-index: 4;
+}
+.froz-1 {
+  left: 0;
+}
+.froz-2 {
+  left: 40px;
+}
+.froz-3 {
+  left: 204px;
+}
+.froz-3 {
+  border-right: 1px solid var(--border-strong);
+}
+
+thead th {
+  position: sticky;
+  background: var(--bg-page);
+  z-index: 2;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+thead tr.grouprow th {
+  top: 0;
+  height: 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border-default);
+}
+thead tr.grouprow th.g-books {
+  color: var(--text-primary);
+  border-left: 1px solid var(--border-strong);
+}
+thead tr.grouprow th.g-ims {
+  color: var(--text-primary);
+  border-left: 1px solid var(--border-strong);
+}
+thead tr.grouprow th.g-delta {
+  color: var(--text-primary);
+  text-align: center;
+  border-left: 1px solid var(--border-strong);
+}
+thead tr.colrow th {
+  top: 28px;
+  height: 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-strong);
+}
+thead tr.colrow th.num {
+  text-align: right;
+}
+thead tr.colrow th.blockstart {
+  border-left: 1px solid var(--border-strong);
+}
+
+tbody.rec td {
+  height: 36px;
+  font-size: 13px;
+  vertical-align: middle;
+  white-space: nowrap;
+  border-bottom: 0;
+}
+tbody.rec td.blockstart {
+  border-left: 1px solid var(--border-strong);
+}
+tbody.rec tr.trace td {
+  height: auto;
+  padding-top: 0;
+  padding-bottom: 8px;
+  white-space: normal;
+  border-bottom: 1px solid var(--border-default);
+}
+tbody.rec:hover tr.vals td {
+  background: var(--bg-surface);
+}
+tbody.rec.selected tr.vals td {
+  background: var(--green-050);
+}
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+td.dim {
+  color: var(--text-tertiary);
+}
+tbody.rec td.code {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 12px;
+}
+tbody.rec td.dt {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+td.rate {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.supplier-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  display: block;
+  white-space: normal;
+  line-height: 1.3;
+}
+.supplier-gstin {
+  display: block;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.idchips {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.idchips .sep {
+  color: var(--ink-500);
+  margin: 0 4px;
+}
+
+.doc {
+  display: inline-block;
+  padding: 2px 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--paper-0);
+}
+.doc.cn {
+  border-color: var(--amber-700);
+  color: var(--amber-700);
+  background: var(--amber-050);
+}
+.doc.dn {
+  border-color: var(--blue-700);
+  color: var(--blue-700);
+  background: var(--blue-050);
+}
+
+.delta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  line-height: 1.25;
+}
+.delta .d1 {
+  font-size: 12px;
+  font-weight: 600;
+}
+.delta .zero {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+.delta .flagword {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber-700);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cbx {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--green-700);
+}
+thead tr.colrow th .cbx {
+  vertical-align: middle;
+}
+
+.traceline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.trace-txt {
+  font-size: 12px;
+  color: var(--text-secondary);
+  max-width: 760px;
+}
+.trace-txt .k {
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  margin-right: 4px;
+}
+.trace-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.marker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  margin-right: 8px;
+  padding: 0 4px;
+  border-left: 2px solid var(--info);
+  color: var(--info);
+}
+
+.state-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.state-chip .ico {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+}
+.state-open {
+  background: var(--paper-2);
+  color: var(--state-open);
+  border-color: var(--rule-1);
+}
+.state-approved {
+  background: var(--green-050);
+  color: var(--state-approved);
+  border-color: var(--green-700);
+}
+.state-rejected {
+  background: var(--red-050);
+  color: var(--state-rejected);
+  border-color: var(--red-700);
+}
+.state-returned {
+  background: var(--amber-050);
+  color: var(--state-returned);
+  border-color: var(--amber-700);
+}
+.state-deemed {
+  background: var(--grey-100);
+  color: var(--state-deemed);
+  border-color: var(--rule-2);
+}
+
+/* S9: row actions (02-worklist.html "row actions") */
+.rowactions {
+  display: flex;
+  gap: 4px;
+}
+.ra-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--paper-0);
+  color: var(--text-secondary);
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 2px;
+  line-height: 1.5;
+}
+.ra-btn:hover {
+  background: var(--bg-inset);
+}
+.ra-btn.accept:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ra-btn.reject:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.ra-btn.pend:hover {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+.gate-why {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-left: 4px;
+}
+.marker.changed {
+  border-left-color: var(--red-700);
+  color: var(--red-700);
+}
+.marker.locked {
+  border-left-color: var(--grey-600);
+  color: var(--grey-600);
+}
+
+/* deemed-locked row: rule-2 border + inset fill + left bar. Distinct from open + disabled. */
+tbody.rec.deemed tr.vals td {
+  background: var(--grey-100);
+  color: var(--grey-600);
+  border-top: 1px solid var(--border-strong);
+}
+tbody.rec.deemed tr.vals td:first-child {
+  box-shadow: inset 3px 0 0 var(--rule-2);
+}
+tbody.rec.deemed tr.trace td {
+  background: var(--grey-100);
+  border-bottom: 1px solid var(--border-strong);
+}
+tbody.rec.deemed tr.trace td:first-child {
+  box-shadow: inset 3px 0 0 var(--rule-2);
+}
+tbody.rec.deemed .supplier-name {
+  color: var(--grey-600);
+  font-weight: 500;
+}
+tbody.rec.focused tr.vals td:first-child {
+  box-shadow: inset 3px 0 0 var(--focus-ring);
+}
+
+/* S9: footer bulk actions + progress + keyboard legend */
+.footer-actions {
+  display: flex;
+  gap: 8px;
+}
+.fbtn {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--paper-0);
+  color: var(--text-secondary);
+}
+.fbtn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.fbtn.primary:hover {
+  background: var(--accent-hover);
+}
+.fbtn.destructive {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--paper-0);
+}
+.fbtn.destructive:hover {
+  background: var(--red-050);
+}
+.selection-footer .footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.footer-progress {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+.footer-progress b {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+/* S11b: shown only while a decision is still being written. */
+.footer-saving {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.keylegend {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.keylegend .lbl {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  margin-right: 4px;
+}
+.keylegend kbd {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+}
+
+/* S9: ReasonCapture popover — rendered as one page-level overlay for both a
+   row-scoped and a bulk-scoped request, never anchored to the triggering
+   row: the sticky selection footer sits at a fixed viewport position, and an
+   anchored popover risks landing under it. Same DOM contract as
+   02-worklist.html's .popover, no anchor-positioning engine added. */
+.reason-overlay {
+  position: fixed;
+  top: 96px;
+  right: 24px;
+  z-index: 8;
+}
+.popover {
+  width: 352px;
+  max-width: calc(100vw - 32px);
+  background: var(--paper-0);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 var(--rule-1), 0 8px 24px rgb(0 0 0 / 0.08);
+  padding: 16px;
+}
+.popover-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.popover-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 12px;
+}
+.popover label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.popover textarea {
+  width: 100%;
+  min-height: 64px;
+  border: 1px solid var(--field-border);
+  border-radius: 2px;
+  padding: 8px;
+  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  resize: none;
+  background: var(--paper-1);
+}
+.popover .quickpicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0;
+}
+.qp {
+  border: 1px solid var(--border-default);
+  background: var(--paper-1);
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+.consequence {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--blue-050);
+  border-left: 2px solid var(--info);
+  padding: 8px;
+  margin: 12px 0;
+}
+.popover .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.popover .actions button {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 13px;
+  border-radius: 2px;
+}
+.popover .actions .cancel {
+  border: 1px solid var(--border-strong);
+  background: var(--paper-0);
+  color: var(--text-secondary);
+}
+.popover .actions .submit {
+  border: 1px solid var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+.popover .actions .submit[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* S9: danger toast — 02-worklist.html "Action write failed" */
+.toast-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 472px;
+  max-width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  padding: 12px;
+}
+.toast-danger {
+  background: var(--red-050);
+  border-color: var(--red-700);
+}
+.toast .ico {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.toast-danger .ico {
+  color: var(--red-700);
+}
+.toast .t-body {
+  flex: 1;
+}
+.toast .t-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.toast-danger .t-title {
+  color: var(--red-700);
+}
+.toast .t-msg {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.toast .t-msg b {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.toast .t-act {
+  margin-top: 8px;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 2px;
+  background: var(--paper-0);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.toast .t-close {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--ink-700);
+}
+
+.selection-footer {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--paper-0);
+  border-top: 1px solid var(--border-default);
+  box-shadow: 0 -1px 0 var(--rule-1), 0 8px 24px rgb(0 0 0 / 0.08);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 5;
+}
+.selection-footer .left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.empty-tab {
+  padding: 48px 24px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}

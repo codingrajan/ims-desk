@@ -1,0 +1,990 @@
+{
+  "_synthetic": true,
+  "_note": "SYNTHETIC fixture, not exported from the GST portal. The offline-tool/2B JSON schema below is docs/ims-desk/04-architecture.md's documented best guess, not a verified capture — see fixtures/ims-desk/README.md.",
+  "schema": "ims_dashboard_v2.1",
+  "gstin": "07AABCS1234F1ZT",
+  "return_period": "082026",
+  "generated_at": "2026-08-13T09:00:00+05:30",
+  "records": {
+    "b2b": [
+      {
+        "ctin": "08AAFFV3345K1ZV",
+        "inum": "INV/1765/26-27",
+        "idt": "18-08-2026",
+        "val": 184800,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 176000,
+              "rt": 5,
+              "iamt": 0,
+              "camt": 4400,
+              "samt": 4400,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "36AAGFN2245M1ZZ",
+        "inum": "INV/0334/26-27",
+        "idt": "11-08-2026",
+        "val": 258302,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 218900,
+              "rt": 18,
+              "iamt": 39402,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "03AAEFE8891Q1ZQ",
+        "inum": "INV/0456/26-27",
+        "idt": "02-08-2026",
+        "val": 358720,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 304000,
+              "rt": 18,
+              "iamt": 54720,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "27AAFFB2290H1ZK",
+        "inum": "INV/0620/26-27",
+        "idt": "24-07-2026",
+        "val": 171100,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 145000,
+              "rt": 18,
+              "iamt": 26100,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "24AAOFO9987T1ZP",
+        "inum": "GST-0764",
+        "idt": "15-08-2026",
+        "val": 67850,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 57500,
+              "rt": 18,
+              "iamt": 10350,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "06AAAFK7723N1Z3",
+        "inum": "INV/0998/26-27",
+        "idt": "29-07-2026",
+        "val": 30030,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 28600,
+              "rt": 5,
+              "iamt": 1430,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "33AGZPG6612D1ZF",
+        "inum": "INV/0212/26-27",
+        "idt": "21-08-2026",
+        "val": 41895,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 39900,
+              "rt": 5,
+              "iamt": 1995,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "07AJTPR1123H1Z2",
+        "inum": "INV/0987/26-27",
+        "idt": "24-08-2026",
+        "val": 73514,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 62300,
+              "rt": 18,
+              "iamt": 0,
+              "camt": 5607,
+              "samt": 5607,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "23AAFFS4477K1ZV",
+        "inum": "INV/0455/26-27",
+        "idt": "06-08-2026",
+        "val": 236000,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 200000,
+              "rt": 18,
+              "iamt": 36000,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "33AABFN2345L1ZE",
+        "inum": "PUR/E101",
+        "idt": "03-08-2026",
+        "val": 42000,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 42000,
+              "rt": 0,
+              "iamt": 0,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "06AAAFH6789K1ZW",
+        "inum": "PUR/E102",
+        "idt": "05-08-2026",
+        "val": 18500,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 18500,
+              "rt": 0,
+              "iamt": 0,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "27AABFC3456M1ZA",
+        "inum": "PUR/E103",
+        "idt": "07-08-2026",
+        "val": 26400,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 26400,
+              "rt": 0,
+              "iamt": 0,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "23AABFV5678N1ZL",
+        "inum": "PUR/E104",
+        "idt": "10-08-2026",
+        "val": 31200,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 31200,
+              "rt": 0,
+              "iamt": 0,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "19AAAFS7890P1Z8",
+        "inum": "PUR/E105",
+        "idt": "14-08-2026",
+        "val": 15750,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 15750,
+              "rt": 0,
+              "iamt": 0,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "24AABFA8901Q1ZA",
+        "inum": "PUR/E106",
+        "idt": "19-08-2026",
+        "val": 22800,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 22800,
+              "rt": 0,
+              "iamt": 0,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "07AAGFR8890P1Z6",
+        "inum": "RIW/0212/26-27",
+        "idt": "22-08-2026",
+        "val": 318600,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": false,
+        "blocked_17_5": true,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 270000,
+              "rt": 18,
+              "iamt": 0,
+              "camt": 24300,
+              "samt": 24300,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "27AABFL6678G1Z0",
+        "inum": "LEC/0345",
+        "idt": "05-08-2026",
+        "val": 108560,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 92000,
+              "rt": 18,
+              "iamt": 16560,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "07AABCS7789H1ZT",
+        "inum": "SPL/0221",
+        "idt": "09-08-2026",
+        "val": 56050,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 47500,
+              "rt": 18,
+              "iamt": 0,
+              "camt": 4275,
+              "samt": 4275,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "24AABFA8890I1ZA",
+        "inum": "ACI/0567",
+        "idt": "14-08-2026",
+        "val": 43568,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 38900,
+              "rt": 12,
+              "iamt": 4668,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "06AABFN9901J1Z7",
+        "inum": "NSC/0432",
+        "idt": "19-08-2026",
+        "val": 182900,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 155000,
+              "rt": 18,
+              "iamt": 27900,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "07AABFE0012K1Z0",
+        "inum": "ETC/0198",
+        "idt": "22-08-2026",
+        "val": 31290,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 29800,
+              "rt": 5,
+              "iamt": 0,
+              "camt": 745,
+              "samt": 745,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "29AABFP1123L1ZB",
+        "inum": "PIG/0765",
+        "idt": "28-08-2026",
+        "val": 79296,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 67200,
+              "rt": 18,
+              "iamt": 12096,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "07AAHCS4410M1Z8",
+        "inum": "SPL/0311",
+        "idt": "17-08-2026",
+        "val": 179100,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 120000,
+              "rt": 5,
+              "iamt": 0,
+              "camt": 3000,
+              "samt": 3000,
+              "csamt": 0
+            }
+          },
+          {
+            "num": 2,
+            "itm_det": {
+              "txval": 45000,
+              "rt": 18,
+              "iamt": 0,
+              "camt": 4050,
+              "samt": 4050,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "21AAKFK5527C1ZQ",
+        "inum": "KPC/0527",
+        "idt": "20-08-2026",
+        "val": 42910,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 27000,
+              "rt": 5,
+              "iamt": 1350,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          },
+          {
+            "num": 2,
+            "itm_det": {
+              "txval": 13000,
+              "rt": 12,
+              "iamt": 1560,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "23AAMFM6640D1ZG",
+        "inum": "MIS/0640",
+        "idt": "25-08-2026",
+        "val": 61360,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 52000,
+              "rt": 18,
+              "iamt": 9360,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "24AATFT2218E1Z8",
+        "inum": "TF/0218",
+        "idt": "26-08-2026",
+        "val": 43568,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 38900,
+              "rt": 12,
+              "iamt": 4668,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "09AAECT2211Q1Z3",
+        "inum": "INV/1120/26-27",
+        "idt": "05-08-2026",
+        "val": 99356.47,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 84200.4,
+              "rt": 18,
+              "iamt": 15156.07,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "29AABCD5567P1ZX",
+        "inum": "DCP/0451/26-27",
+        "idt": "19-08-2026",
+        "val": 35400,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 30000,
+              "rt": 18,
+              "iamt": 5400,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "07AABFG4455H1ZI",
+        "inum": "GFM/0263/26-27",
+        "idt": "27-08-2026",
+        "val": 48750,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 48750,
+              "rt": 0,
+              "iamt": 0,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      }
+    ],
+    "cdnr": [
+      {
+        "ctin": "06AAAFK7723N1Z3",
+        "nt": [
+          {
+            "ntnum": "CN/0142/26-27",
+            "ntdt": "09-08-2026",
+            "ntty": "C",
+            "val": 53454,
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 45300,
+                  "rt": 18,
+                  "iamt": 8154,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ctin": "29AABCD5567P1ZX",
+        "nt": [
+          {
+            "ntnum": "CN/0088/26-27",
+            "ntdt": "12-08-2026",
+            "ntty": "C",
+            "val": 72570,
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 61500,
+                  "rt": 18,
+                  "iamt": 11070,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ctin": "27AABFB6677W1ZE",
+        "nt": [
+          {
+            "ntnum": "DN/0044/26-27",
+            "ntdt": "09-08-2026",
+            "ntty": "D",
+            "val": 42480,
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 36000,
+                  "rt": 18,
+                  "iamt": 6480,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ctin": "24AABCT7788X1Z0",
+        "nt": [
+          {
+            "ntnum": "DN/0067/26-27",
+            "ntdt": "22-08-2026",
+            "ntty": "D",
+            "val": 25370,
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 21500,
+                  "rt": 18,
+                  "iamt": 3870,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ctin": "07AABFM8899Y1ZP",
+        "nt": [
+          {
+            "ntnum": "CN/0201/26-27",
+            "ntdt": "17-08-2026",
+            "ntty": "C",
+            "val": 14160,
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 12000,
+                  "rt": 18,
+                  "iamt": 0,
+                  "camt": 1080,
+                  "samt": 1080,
+                  "csamt": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ctin": "27AABCM8812J1ZA",
+        "nt": [
+          {
+            "ntnum": "DN/0031/26-27",
+            "ntdt": "19-07-2026",
+            "ntty": "D",
+            "val": 109032,
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 92400,
+                  "rt": 18,
+                  "iamt": 16632,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "isd": [
+      {
+        "ctin": "27AABCS1234F2ZQ",
+        "inum": "ISD/AUG/0001",
+        "idt": "01-08-2026",
+        "val": 141600,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 120000,
+              "rt": 18,
+              "iamt": 21600,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "29AABCS1234F3ZL",
+        "inum": "ISD/AUG/0002",
+        "idt": "08-08-2026",
+        "val": 76700,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 65000,
+              "rt": 18,
+              "iamt": 11700,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "ctin": "33AABCS1234F4ZV",
+        "inum": "ISD/AUG/0003",
+        "idt": "15-08-2026",
+        "val": 47200,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 40000,
+              "rt": 18,
+              "iamt": 7200,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      }
+    ],
+    "impg": [
+      {
+        "boe_num": "BOE-IMP-000456",
+        "boe_date": "04-08-2026",
+        "port_code": "INNSA1",
+        "val": 1003000,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 850000,
+              "rt": 18,
+              "iamt": 153000,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "boe_num": "BOE-IMP-000512",
+        "boe_date": "12-08-2026",
+        "port_code": "INNSA1",
+        "val": 731600,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 620000,
+              "rt": 18,
+              "iamt": 111600,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      },
+      {
+        "boe_num": "BOE-IMP-000578",
+        "boe_date": "25-08-2026",
+        "port_code": "INNSA1",
+        "val": 324500,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 275000,
+              "rt": 18,
+              "iamt": 49500,
+              "camt": 0,
+              "samt": 0,
+              "csamt": 0
+            }
+          }
+        ]
+      }
+    ],
+    "eco": [
+      {
+        "ctin": "07AABCQ5567F1ZB",
+        "inum": "ECO/0912",
+        "idt": "27-08-2026",
+        "val": 21240,
+        "pos": "07",
+        "typ": "R",
+        "itc_eligible": true,
+        "blocked_17_5": false,
+        "itms": [
+          {
+            "num": 1,
+            "itm_det": {
+              "txval": 18000,
+              "rt": 18,
+              "iamt": 0,
+              "camt": 1620,
+              "samt": 1620,
+              "csamt": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

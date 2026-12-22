@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please credit it as below."
+title: "IMS Desk"
+abstract: "Matches purchase registers against India's GST invoice data and turns the differences into a worklist. Unfinished; not for live filing."
+type: software
+authors:
+  - family-names: Agarwal
+    given-names: Rajan
+    alias: codingrajan
+repository-code: "https://github.com/codingrajan/ims-desk"
+license: Apache-2.0
+date-released: 2026-12-22
+version: 0.1.0

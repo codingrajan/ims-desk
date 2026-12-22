@@ -1,0 +1,135 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Rajan Agarwal */
+/*
+ * Marketing surfaces (S21): built from the 03-design-system tokens in
+ * globals.css only — ledger rules, 0 radius on containers, 2px on the
+ * primary CTA, no new colours, no third-party fonts or scripts.
+ */
+
+.mk-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw;
+}
+
+.mk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-strong);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mk-brand {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.mk-header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+}
+.mk-header nav a {
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+.mk-cta {
+  padding: 6px 14px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--on-accent) !important;
+}
+
+.mk-main {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.mk-hero h1 {
+  font-size: 31px;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+.mk-hero p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 60ch;
+  margin: 0 0 24px;
+}
+.mk-hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.mk-hero-cta-note {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.mk-hero-secondary {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.mk-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-default);
+}
+.mk-section h1,
+.mk-section h2 {
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+.mk-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+  font-size: 13px;
+}
+.mk-compare-table th,
+.mk-compare-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-default);
+  vertical-align: top;
+}
+.mk-compare-table th {
+  border-bottom: 1px solid var(--border-strong);
+  font-weight: 600;
+}
+.mk-hero-ctas + .mk-hero-secondary {
+  margin-top: 24px;
+}
+
+.mk-footnote {
+  margin: 4px 0 16px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.mk-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-default);
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.mk-footer nav {
+  display: flex;
+  gap: 16px;
+}
+.mk-footer nav a {
+  color: var(--text-tertiary);
+  text-decoration: none;
+}

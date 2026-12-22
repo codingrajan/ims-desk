@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
+  "crons": [
+    { "path": "/api/cron/deemed", "schedule": "30 9 * * *" },
+    { "path": "/api/cron/digest", "schedule": "30 2 * * *" },
+    { "path": "/api/cron/builder-digest", "schedule": "30 3 * * 1" },
+    { "path": "/api/cron/purge", "schedule": "0 21 * * *" }
+  ]
+}

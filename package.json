@@ -1,0 +1,28 @@
+{
+  "name": "ims-desk-repo",
+  "description": "Matches purchase registers against India's GST invoice data and turns the differences into a worklist. Unfinished; not for live filing.",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Rajan Agarwal (https://github.com/codingrajan)",
+  "homepage": "https://github.com/codingrajan/ims-desk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codingrajan/ims-desk.git"
+  },
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "pnpm --filter ims-desk dev",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "test:e2e": "pnpm --filter ims-desk test:e2e",
+    "test:db": "bash scripts/migration-probe/run.sh . --product ims-desk"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1"
+  }
+}

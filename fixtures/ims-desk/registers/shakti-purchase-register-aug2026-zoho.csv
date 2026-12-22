@@ -1,0 +1,54 @@
+Vendor GSTIN,Vendor Name,Bill No.,Bill Date,Taxable Amount,IGST Amount,CGST Amount,SGST Amount,Cess Amount,Tax Rate,Invoice Total,Supply State,Transaction Type,Reverse Charge,ITC Eligibility,HSN/SAC,Category
+08AAFFV3345K1ZV,Varnika Cotton Mills,INV/1765/26-27,18-08-2026,"1,76,000","8,800",,,,0.05,"1,84,800",07,Purchase,No,Eligible,5205,Purchases
+06AAAFK7723N1Z3,Kwality Packaging Industries,CN/0142/26-27,09-08-2026,"46,500","8,370",,,,0.18,"54,870",07,Credit Note,No,Eligible,3923,Purchases
+29AABCD5567P1ZX,Deccan Chemicals Pvt Ltd,CN/0088/26-27,12-08-2026,"67,000","12,060",,,,0.18,"79,060",07,Credit Note,No,Eligible,2915,Purchases
+36AAGFN2245M1Z2,Nandivara Steel Traders,INV/0334/26-27,11-08-2026,"2,18,900","39,402",,,,0.18,"2,58,302",07,Purchase,No,Eligible,7213,Purchases
+03AAEFE8891Q1ZQ,Ekta Enterprises,INV/0456/26-27,02-08-2026,"2,96,000","53,280",,,,0.18,"3,49,280",07,Purchase,No,Eligible,3926,Purchases
+27AAFFB2290H1ZK,Bharat Rubber Works,INV/0620/26-27,24-07-2026,"1,45,000","26,100",,,,0.18,"1,71,100",07,Purchase,No,Eligible,4016,Purchases
+24AAOFO9987T1ZP,Om Sai Traders,GST-0764,15-08-2026,"55,400","9,972",,,,0.18,"65,372",07,Purchase,No,Eligible,3920,Purchases
+06AAAFK7723N1Z3,Kwality Packaging Industries,INV/0998/26-27,29-07-2026,"28,600","5,148",,,,0.18,"33,748",07,Purchase,No,Eligible,3923,Purchases
+07AJTPR1123H1Z2,Ramesh Traders,INV/0987/26-27,24-08-2026,"62,300",,,,,,"62,300",07,Purchase,No,Eligible,3926,Purchases
+33AABFN2345L1ZE,Nilgiri Agro Produce,PUR/E101,03-08-2026,"42,000",,,,,,"42,000",07,Purchase,No,Not Applicable,1006,Purchases
+06AAAFH6789K1ZW,Himalayan Handloom Cooperative,PUR/E102,05-08-2026,"18,500",,,,,,"18,500",07,Purchase,No,Not Applicable,5007,Purchases
+27AABFC3456M1ZA,Coastal Fisheries Supply Co,PUR/E103,07-08-2026,"26,400",,,,,,"26,400",07,Purchase,No,Not Applicable,0302,Purchases
+23AABFV5678N1ZL,Vindhya Grain Traders,PUR/E104,10-08-2026,"31,200",,,,,,"31,200",07,Purchase,No,Not Applicable,1001,Purchases
+19AAAFS7890P1Z8,Sundarban Jute Mills,PUR/E105,14-08-2026,"15,750",,,,,,"15,750",07,Purchase,No,Not Applicable,5310,Purchases
+24AABFA8901Q1ZA,Anand Dairy Cooperative,PUR/E106,19-08-2026,"22,800",,,,,,"22,800",07,Purchase,No,Not Applicable,0401,Purchases
+07AABFL1122R1ZA,Advocate Legal Chambers,ALC/0091,06-08-2026,"15,000",,"1,350","1,350",,0.18,"17,700",07,Purchase,Yes,Eligible,9982,Purchases
+09AABFS2233T1ZP,Swift Goods Transport Agency,SGT/0456,11-08-2026,"48,000","2,400",,,,0.05,"50,400",07,Purchase,Yes,Eligible,9965,Purchases
+07AABFO3344U1ZP,Om Security Services,OSS/0212,16-08-2026,"21,000",,"1,890","1,890",,0.18,"24,780",07,Purchase,Yes,Eligible,9985,Purchases
+08AABFR4455V1ZC,Rajput Sponsorship Events,RSE/0078,20-08-2026,"30,000","5,400",,,,0.18,"35,400",07,Purchase,Yes,Eligible,9983,Purchases
+,Sino Textile Machinery Co (Import),BOE-IMP-000456,04-08-2026,"8,50,000","1,53,000",,,,0.18,"10,03,000",07,Purchase (Import),No,Eligible,8446,Purchases
+,Nordic Polymer Resins AB (Import),BOE-IMP-000512,12-08-2026,"6,20,000","1,11,600",,,,0.18,"7,31,600",07,Purchase (Import),No,Eligible,3901,Purchases
+,Kansai Specialty Coatings KK (Import),BOE-IMP-000578,25-08-2026,"2,75,000","49,500",,,,0.18,"3,24,500",07,Purchase (Import),No,Eligible,3208,Purchases
+27AABCS1234F2ZQ,Shakti Polymers Pvt Ltd — ISD (Mumbai),ISD/AUG/0001,01-08-2026,"1,20,000","21,600",,,,0.18,"1,41,600",07,ISD Credit,No,Eligible,9997,Purchases
+29AABCS1234F3ZL,Shakti Polymers Pvt Ltd — ISD (Bengaluru),ISD/AUG/0002,08-08-2026,"65,000","11,700",,,,0.18,"76,700",07,ISD Credit,No,Eligible,9997,Purchases
+33AABCS1234F4ZV,Shakti Polymers Pvt Ltd — ISD (Chennai),ISD/AUG/0003,15-08-2026,"40,000","7,200",,,,0.18,"47,200",07,ISD Credit,No,Eligible,9997,Purchases
+27AABFB6677W1ZE,Bhagwati Engineering Works,DN/0044/26-27,09-08-2026,"36,000","6,480",,,,0.18,"42,480",07,Debit Note,No,Eligible,8483,Purchases
+24AABCT7788X1Z0,Tridhara Fasteners Pvt Ltd,DN/0067/26-27,22-08-2026,"21,500","3,870",,,,0.18,"25,370",07,Debit Note,No,Eligible,7318,Purchases
+07AABFM8899Y1ZP,Meridian Packaging Solutions,CN/0201/26-27,17-08-2026,"12,000",,"1,080","1,080",,0.18,"14,160",07,Credit Note,No,Eligible,3920,Purchases
+27AABFV9900Z1Z0,Vishwakarma Metal Industries,VMI/0334,02-08-2026,"84,000","15,120",,,,0.18,"99,120",07,Purchase,No,Eligible,7326,Purchases
+07AABFR0011A1Z9,Radhe Krishna Fabricators,RKF/0087,06-08-2026,"39,500",,"3,555","3,555",,0.18,"46,610",07,Purchase,No,Eligible,7308,Purchases
+24AABFS1123B1Z3,Sagar Plastics & Polymers,SPP/0456,13-08-2026,"56,200","10,116",,,,0.18,"66,316",07,Purchase,No,Eligible,3926,Purchases
+29AABFP2234C1ZO,Prakash Electricals Trading,PET/0678,18-08-2026,"27,300","4,914",,,,0.18,"32,214",07,Purchase,No,Eligible,8544,Purchases
+33AABFG3345D1Z0,Golden Gate Chemicals,GGC/0789,23-08-2026,"63,400","11,412",,,,0.18,"74,812",07,Purchase,No,Eligible,2917,Purchases
+07AAGFR8890P1Z6,Rajdhani Interiors & Works,RIW/0212/26-27,22-08-2026,"2,70,000",,"24,300","24,300",,0.18,"3,18,600",07,Purchase,No,Blocked u/s 17(5),9954,Purchases
+07AABCQ5567F1ZB,QuickCart Marketplace Services Pvt Ltd,ECO/0912,27-08-2026,"18,000",,"1,620","1,620",,0.18,"21,240",07,Purchase (ECO),No,Eligible,9968,Purchases
+27AABFL6678G1Z0,Lotus Engineering Components,LEC/0345,05-08-2026,"92,000","16,560",,,,0.18,"1,08,560",07,Purchase,No,Eligible,8483,Purchases
+07AABCS7789H1ZT,Silverline Packaging Pvt Ltd,SPL/0221,09-08-2026,"47,500",,"4,275","4,275",,0.18,"56,050",07,Purchase,No,Eligible,3923,Purchases
+24AABFA8890I1ZA,Amrut Chemicals Industries,ACI/0567,14-08-2026,"38,900","4,668",,,,0.12,"43,568",07,Purchase,No,Eligible,2902,Purchases
+06AABFN9901J1Z7,Northern Steel Corporation,NSC/0432,19-08-2026,"1,55,000","27,900",,,,0.18,"1,82,900",07,Purchase,No,Eligible,7208,Purchases
+07AABFE0012K1Z0,Everest Trading Company,ETC/0198,22-08-2026,"29,800",,745,745,,0.05,"31,290",07,Purchase,No,Eligible,4819,Purchases
+29AABFP1123L1ZB,Pioneer Industrial Gases,PIG/0765,28-08-2026,"67,200","12,096",,,,0.18,"79,296",07,Purchase,No,Eligible,2804,Purchases
+07AAHCS4410M1Z8,Sahyadri Plastics Pvt Ltd,SPL/0311,17-08-2026,"1,20,000",,"3,000","3,000",,0.05,"1,26,000",07,Purchase,No,Eligible,3923,Purchases
+07AAHCS4410M1Z8,Sahyadri Plastics Pvt Ltd,SPL/0311,17-08-2026,"45,000",,"4,050","4,050",,0.18,"53,100",07,Purchase,No,Eligible,3923,Purchases
+21AAKFK5527C1ZQ,Konark Packaging Co,KPC/0527,20-08-2026,"33,000","1,650",,,,0.05,"34,650",07,Purchase,No,Eligible,4819,Purchases
+21AAKFK5527C1ZQ,Konark Packaging Co,KPC/0527,20-08-2026,"7,000","1,260",,,,0.18,"8,260",07,Purchase,No,Eligible,4819,Purchases
+23AAMFM6640D1ZG,Malwa Industrial Supplies,MIS/0640,25-08-2026,"52,000","9,360",,,,0.18,"61,360",07,Purchase,No,Eligible,8481,Purchases
+23AAMFM6640D1ZG,Malwa Industrial Supplies,MIS/0640,25-08-2026,"25,000","4,500",,,,0.18,"29,500",07,Purchase,No,Eligible,8481,Purchases
+24AATFT2218E1Z8,Tapti Fasteners,TF/0218,26-08-2026,"38,900","4,668",,,,0.12,"43,568",07,Purchase,No,Eligible,7318,Purchases
+24AATFT2218E1Z8,Tapti Fasteners,TF/0218,26-08-2026,"38,900","4,668",,,,0.12,"43,568",07,Purchase,No,Eligible,7318,Purchases
+09AAECT2211Q1Z3,Trimurti Polymers Pvt Ltd,INV/1120/26-27,05-08-2026,"84,200","15,156",,,,0.18,"99,356",07,Purchase,No,Eligible,3902,Purchases
+29AABCD5567P1ZX,Deccan Chemicals Pvt Ltd,DCP/0451/26-27,19-08-2026,"30,000","5,400",,,,0.18,"35,400",07,Purchase,No,Eligible,2915,Purchases
+07AABFG4455H1ZI,Ganesh Flour Mills,GFM/0263/26-27,27-08-2026,"48,750",,,,,,"48,750",07,Purchase,No,Not Applicable,1101,Purchases
+27AABCM8812J1ZA,Metro Auto Components Pvt Ltd,DN/0031/26-27,19-07-2026,"88,000","15,840",,,,0.18,"1,03,840",07,Debit Note,No,Eligible,8708,Purchases
